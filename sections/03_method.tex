@@ -64,8 +64,9 @@ all the eligible papers of one venue and year, counts over them describe that se
 population.
 
 \paragraph{Checklist and judge}
-We assessed each paper against a \nChecklist-item checklist derived from the working notes
-(Table~\ref{tab:checklist}). An item is met if the paper body \emph{documents} the practice; artefacts were not
+We assessed each paper against a \nChecklist-item checklist. Each item was written from numbered entries in the
+working notes, so it can be traced to the lessons those notes became; the archive gives the mapping. An item is met
+if the paper body \emph{documents} the practice; artefacts were not
 inspected, so ``no'' means ``not reported'', not ``not done''. An LLM judge (\judgeModel, at the provider's default
 temperature, which this model does not let callers change) read each paper and returned yes, no or unclear for every
 item, with a supporting quote. One author coded \nCalib papers independently and adjudicated each disagreement with
@@ -73,7 +74,11 @@ the judge. On these papers the judge agreed with the adjudicated reference with 
 three classes and $\kappa=\kappaJudgeBin$ over yes against not-yes. The calibration papers are not a random sample:
 five were chosen because the judge had marked a rare item in them as present or uncertain. We report the \emph{hybrid} basis, which uses the
 adjudicated reference for the \nCalib coded papers and the judge for the other 20, and we treat ``unclear'' as not
-documented. The items fall into three groups: five \emph{execution} items about how runs were carried out, six
-\emph{methods-hygiene} items familiar from general experimental guidance, and two in between.
+documented. Two items, on trends across levels of an input characteristic and on pilot runs, measure practices
+whose lessons fell outside our scope test; their results are reported only in the archive. Of the remaining eleven
+(Table~\ref{tab:checklist}), five are \emph{execution} items about how runs were carried out, five are
+\emph{methods-hygiene} items familiar from general experimental guidance, and one, on production realism, serves only
+as a neighbouring item for L2. An item measures a lesson \emph{directly} if it asks about the practice in the
+lesson's rule, and is a \emph{neighbouring} item if it asks about a related practice.
 
 \input{tables/checklist}

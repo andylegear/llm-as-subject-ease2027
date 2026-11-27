@@ -4,7 +4,8 @@ LLM. Type \TypeB: a familiar practice that an LLM breaks in a specific way. Grad
 our study: \emph{meas.}\ measured, \emph{bnd.}\ bounded, \emph{prov.}\ provenance only (Section~\ref{sec:method}).
 Guidance: coverage in Baltes et al.~\cite{baltes2026guidelines} / Sallou et al.~\cite{sallou2024breaking}
 (\emph{exp.}\ explicit, \emph{part.}\ partial, \emph{no}\ neither; Section~\ref{sec:guidance}). Documented: papers out of
-\nEligible documenting the matching checklist item (\RQ{4}); n/m: no direct item. Bold: expanded in the text.}
+\nEligible documenting the checklist item that measures the lesson's practice (\RQ{4}; Table~\ref{tab:checklist}); in
+parentheses, papers documenting only a neighbouring item; none: no item. Bold: expanded in the text.}
 \label{tab:lessons}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}lcp{4.6cm}Xccc@{}}
@@ -13,10 +14,10 @@ Guidance: coverage in Baltes et al.~\cite{baltes2026guidelines} / Sallou et al.~
 \midrule
 \multicolumn{7}{@{}l}{\emph{Design the behaviour you intend to measure (Section~\ref{sec:design})}} \\
 \textbf{L1} & \TypeA & \textbf{Trace stimulus to scored answer for every provider} & \nTextToolResult runs received the tool
-result as user text; only one provider's models were required to call the tool & meas. & part. / no & n/m \\
+result as user text; only one provider's models were required to call the tool & meas. & part. / no & (23) \\
 \textbf{L2} & \TypeA & \textbf{Treat every model-visible word, including tool schemas, as stimulus} & \pctSubstRid of
 substitutions submitted the identifier decoded from the token, matching the parameter's description & meas. &
-part. / no & n/m \\
+part. / no & (11; 1) \\
 \textbf{L3} & \TypeA & \textbf{Keep refusals and non-answers; code them separately} & \nRefusalCensus refusals where
 the labels showed \nRefusalLabel; in the tool arms refusals could not be observed & meas. & part. / no & 1 \\
 L4 & \TypeB & Define and inspect the taxonomy of open-ended outputs; report definition sensitivity & \pctAbstMis of
@@ -25,7 +26,7 @@ abstentions mislabelled; the defect definition moved the rate by \dfrCorrOnlyDel
 L5 & \TypeA & Generate fresh stimuli per run to limit training-data contamination & all \nRunsAll tokens unique;
 contamination reduced, not excluded & meas. & exp. / exp. & 15 \\
 L6 & \TypeB & Size replication to the precision each claim needs from a stochastic model & headline recovered at 40
-runs per cell; best model at 100 only \recBestHundred{} & meas. & exp. / part. & n/m \\
+runs per cell; best model at 100 only \recBestHundred{} & meas. & exp. / part. & none \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Check the experiment before scaling it (Section~\ref{sec:check})}} \\
 \textbf{L7} & \TypeA & \textbf{Confirm each factor exists for each model; record realised values} & \nNoTempRuns runs
@@ -37,9 +38,9 @@ identifiers pinned; served version never stored & prov. & exp. / exp. & 3 \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Collect and freeze the observations (Section~\ref{sec:collect})}} \\
 \textbf{L10} & \TypeB & \textbf{A rerun is a new observation; fix which one counts} & \nDup runs executed twice,
-\nDupFlips pairs disagreed; the clean-up kept the other row & meas. & no / no & n/m \\
+\nDupFlips pairs disagreed; the clean-up kept the other row & meas. & no / no & (18; 1) \\
 \textbf{L11} & \TypeB & \textbf{A retry is a resample: never re-roll model outcomes} & \nReRolled abstentions deleted
-and re-run; the best model would rank fourth & meas./bnd. & no / no & n/m \\
+and re-run; the best model would rank fourth & meas./bnd. & no / no & (1) \\
 L12 & \TypeB & Budget per-token cost, credit and quota; report cost provenance & no usage recorded; cost only
 estimable, \costPoint{} (\costRange) & bnd. & part. / no & 5 \\
 \bottomrule
