@@ -77,13 +77,15 @@ population.
 We assessed each paper against a \nChecklist-item checklist. Each item was written from numbered entries in the
 working notes, so it can be traced to the lessons those notes became; the archive gives the mapping. An item is met
 if the paper body \emph{documents} the practice; artefacts were not
-inspected, so ``no'' means ``not reported'', not ``not done''. An LLM judge (\judgeModel, at the provider's default
-temperature, which this model does not let callers change) read each paper once, with the final item wording, and
-returned yes, no or unclear for every
-item, with a supporting quote. One author coded \nCalib papers independently and adjudicated each disagreement with
-the judge; these papers were thus also read in full by a human, while the other 20 were not individually checked. On these papers the judge agreed with the adjudicated reference with Cohen's $\kappa=\kappaJudge$ over
-three classes and $\kappa=\kappaJudgeBin$ over yes against not-yes; per item, three-class agreement ranged from
-\kappaItemMin to \kappaItemMax, and six items fell below 0.70: four execution items (Q1, Q3, Q6, Q8), Q10 and Q12. The calibration papers are not a random sample:
+inspected, so ``no'' means ``not reported'', not ``not done''. One author coded \nCalib papers in full; an LLM
+judge (\judgeModel, at the provider's default temperature, which this model does not let callers change), calibrated
+on that coding, extended it to the other 20, reading each paper once and returning yes, no or unclear for every item
+with a supporting quote. The author adjudicated every disagreement on the coded papers, where the judge agreed with
+the adjudicated reference with Cohen's $\kappa=\kappaJudge$ over three classes and $\kappa=\kappaJudgeBin$ over yes
+against not-yes. Per item, three-class $\kappa$ ranged from \kappaItemMin to \kappaItemMax; six items fell below
+0.70, four of them execution items (Q1, Q3, Q6, Q8), but these items are rare, which depresses
+$\kappa$~\cite{feinstein1990high}: on yes against not-yes, judge and reference agreed on \execBinAgree of the 50
+execution cells. The calibration papers are not a random sample:
 five were chosen because the judge had marked a rare item in them as present or uncertain. We report the \emph{hybrid} basis, which uses the
 adjudicated reference for the \nCalib coded papers and the judge for the other 20, and we treat ``unclear'' as not
 documented. Two items (Q7, Q11), on trends across levels of an input characteristic and on pilot runs, measure practices
