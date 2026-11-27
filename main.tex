@@ -4,8 +4,14 @@
 %
 % ANONYMISATION: acmart's \anon[submitted text]{camera-ready text}; the optional argument is rendered for review.
 % STYLE: no em dashes; no section symbol (write "Section~\ref{}"); every number from numbers.tex.
+%
+% SPACE PREVIEW: without 'anonymous', the five placeholder author blocks and the placeholder acknowledgement are
+% typeset, so the page count matches the camera-ready layout. All placeholder text is anonymous.
+% SUBMISSION: switch to the second line so that acmart hides authors and acknowledgements.
+\def\classopts{sigconf,review}
+% \def\classopts{sigconf,review,anonymous}
 
-\documentclass[sigconf,review,anonymous]{acmart}
+\expandafter\documentclass\expandafter[\classopts]{acmart}
 
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -32,10 +38,25 @@
 
 \title{Lessons Learned from Experiments with an LLM as the Subject of Study}
 
-\author{Anonymous Author(s)}
-\affiliation{%
-  \institution{\anon[Anonymous Institution]{[camera-ready affiliation]}}
-  \country{\anon[Anonymous]{Ireland}}}
+\author{Anonymous Author 1}
+\affiliation{\institution{Anonymous Institution}\city{City}\country{Country}}
+\email{author1@example.org}
+
+\author{Anonymous Author 2}
+\affiliation{\institution{Anonymous Institution}\city{City}\country{Country}}
+\email{author2@example.org}
+
+\author{Anonymous Author 3}
+\affiliation{\institution{Anonymous Institution}\city{City}\country{Country}}
+\email{author3@example.org}
+
+\author{Anonymous Author 4}
+\affiliation{\institution{Anonymous Institution}\city{City}\country{Country}}
+\email{author4@example.org}
+
+\author{Anonymous Author 5}
+\affiliation{\institution{Anonymous Institution}\city{City}\country{Country}}
+\email{author5@example.org}
 
 \begin{abstract}
 \input{sections/00_abstract}

@@ -29,3 +29,6 @@ if (Test-Path main.pdf) {
     Write-Output ($meta | ForEach-Object { "  " + $_.Line })
 }
 Write-Output "identifying hits=$hits"
+if ((Get-Content main.tex) -notcontains '\def\classopts{sigconf,review,anonymous}') {
+    Write-Output "WARNING: the 'anonymous' class option is off (space preview); switch it on before submission."
+}
