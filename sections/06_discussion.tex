@@ -7,17 +7,16 @@ The lessons are specific, but read together they say five things about experimen
 study. We take them in turn and close with what they ask of researchers, reviewers and the authors of guidance.
 
 \paragraph{The harness is part of the instrument}
-In an experiment with human participants, the instrument is the questionnaire, the task material or the measuring
-apparatus, and it is validated as such. With an LLM as the subject of study, the instrument also includes code the
+With human participants, the instrument (a questionnaire, task material or apparatus) is validated as such. With an
+LLM as the subject of study, the instrument also includes code the
 researcher writes as infrastructure: the adapters that deliver a treatment (L1), the schema text that frames it
 (L2), the parser that decides what counts as a response (L3, L4), the parameters and limits that shape it (L7, L8)
 and the scripts that repair what went wrong (L11). Section~\ref{sec:lessons} shows each of these affecting what our
 study observed (Figure~\ref{fig:chain}). The practical consequence is that describing the model and the prompt does not describe
 the experiment. The harness needs the scrutiny usually reserved for a measuring instrument: a check against known
-answers before scaling, and a description in the paper of how it delivers and records each treatment. Software
-engineering for machine learning has documented how much engineering surrounds a model in
-practice~\cite{amershi2019software}, and research software benefits from engineering practices adapted to
-it~\cite{johanson2018software}. In our study, \nIncSoftware of the \nIncidents incidents were defects in this code:
+answers before scaling, and a description in the paper of how it delivers and records each treatment. This echoes
+work on engineering for machine learning~\cite{amershi2019software} and for research
+software~\cite{johanson2018software}. In our study, \nIncSoftware of the \nIncidents incidents were defects in this code:
 \nIncConfig configuration errors, \nIncLogic logic errors, \nIncChange lapses in change and data management, and the
 rest in an adapter, retry and repair code, concurrency and logging.
 
@@ -29,8 +28,8 @@ incidents common. Loud failures were fixed quickly, but the fix could itself be 
 requests that set a temperature failed for two models, the parameter was dropped and the labels kept (L7). The silent problems are also
 the hardest to evidence. The lessons most specific to LLMs, on hidden reasoning tokens (L8) and on models changing
 behind a name (L9), rest on bounded or provenance evidence, because the stop reasons and served versions that would
-show the problem were never stored. We read this not as a weakness of those lessons but as their content: a problem
-of this kind can only be shown if the study recorded more than it planned to analyse. Full responses, stop reasons,
+show the problem were never stored. This is the lessons' content, not a weakness: such a problem can only be shown
+if the study recorded more than it planned to analyse. Full responses, stop reasons,
 requested and served model identifiers, usage and every attempt cost little to store at collection time and cannot
 be recovered afterwards.
 
@@ -39,8 +38,8 @@ be recovered afterwards.
 \paragraph{Reporting a setting is not checking it}
 The guidance covers six lessons only in part, and in each case it asks researchers to report something the lesson
 asks them to check (Section~\ref{sec:rq3}). The two are not the same. A report records the configured value; a check
-establishes the realised one. A study that followed the reporting advice to the letter would have reported two
-temperatures for \nNoTempRuns runs that never received them, and nothing in the report would have revealed it. The
+establishes the realised one. Following the reporting advice to the letter, we would have reported two
+temperatures for \nNoTempRuns runs that never received them. The
 documentation check shows the same gap from the other side: published studies document the hygiene of their
 methods far more often than the execution of their runs (\hygPct against \execPct; Section~\ref{sec:rq4}), so a
 reviewer rarely sees the information needed to ask whether a setting took effect. We are not outside this pattern.
@@ -55,9 +54,8 @@ this is new in principle; variation between runs is long recognised for randomis
 algorithms~\cite{arcuri2011practical}, and rerunning a flaky test until it passes is a known way to hide
 flakiness~\cite{luo2014empirical}. What is new is where the decision is made. In our study it was made in harness and
 repair code, by whoever wrote it, well before anyone analysed the data. Neither guidance document addresses it. We
-suggest that what counts as an observation (the first attempt, the first completed attempt, or every attempt) be
-fixed in the analysis plan before collection, and that repair scripts be treated as interventions with a scope and a
-log.
+suggest fixing in the analysis plan which attempt counts as the observation, and treating repair scripts as
+interventions with a scope and a log.
 
 \paragraph{Rates are robust; rankings and composition are not}
 Our headline failure rate barely moved under any of the problems: by \dfrStrictDelta{} points after the label census
@@ -69,9 +67,8 @@ whether it was ever set (L7). A change of definition moved the rate itself by \d
 the worst model into the best (L4). A study that claims a rate can tolerate more of these problems than a study that
 claims a ranking, and the replication needed for a ranking is far greater: in our data, 40 runs per cell recovered
 the headline conclusions in \recJointForty{} of resamples, but 100 identified the best model in only
-\recBestHundred{} (Figure~\ref{fig:sizing}). Stating the type of each claim, and
-checking it against the plausible alternatives for definition, duplicates and retries, is cheap compared with
-discovering afterwards that it depended on one of them.
+\recBestHundred{} (Figure~\ref{fig:sizing}). Stating each claim's type and checking it against alternative
+definitions, duplicates and retries is cheap by comparison.
 
 \paragraph{Beyond token relay}
 We expect the mechanisms, not the magnitudes, to recur in software engineering evaluations: output limits that
