@@ -20,14 +20,9 @@
 \addlegendentry{Best model}
 \end{axis}
 \end{tikzpicture}
-\caption{How many runs per cell a claim needs (L6). The study ran 100 runs in each cell, one model at one
-combination of token length, context depth and temperature. To see how many runs would have sufficed, we drew
-smaller samples from every cell (bootstrap, 200 resamples per size) and checked whether the claim made from the
-smaller sample matched the claim made from all the data; the vertical axis is the share of resamples in which it
-did. \emph{Headline conclusions}: five results held together (the failure rate rises with token length; the same
-worst model; the same bottom three; a model order correlated with the full order at Kendall's $\tau_b \geq 0.9$;
-an overall failure rate within one percentage point). \emph{Model order}: the $\tau_b$ criterion alone. \emph{Best model}: the
-same model ranked first. The headline holds from about 40 runs per cell; the best model is unstable even at 100.}
+\caption{How many runs per cell each kind of claim needs (L6): the share of 200 bootstrap resamples that reproduce
+the claim made from all the data. Headline conclusions, jointly: the length trend, the worst model, the bottom three,
+the model order ($\tau_b \geq 0.9$) and the overall failure rate (within one point).}
 \Description{A line chart of the share of bootstrap resamples that reproduce each claim, against runs per cell from
 10 to 100. Headline conclusions rise from 0.61 at 10 runs to 0.96 at 40 and 0.98 at 100. Model order rises from 0.81
 to 0.99 at 40 and 1.0 at 100. The best model rises unevenly from 0.48 to 0.83 at 100.}

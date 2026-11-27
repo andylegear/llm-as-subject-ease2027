@@ -74,10 +74,14 @@ $\tau_b=\tauCorrOnly$; measured). Construct definitions deserve the attention so
 already gives them~\cite{ralph2018construct}: for LLM outputs, the definition of failure moved our failure rate
 more than any operational error did. L5 (\TypeA): we generated a fresh token for every run, and all \nRunsAll were unique.
 This reduces exact-instance contamination~\cite{sainz2023nlp,jain2025livecodebench} but cannot exclude memorised
-formats. L6 (\TypeB): a retrospective bootstrap recovered our headline conclusions jointly in \recJointForty{} of
-resamples at 40 runs per cell, but identified the best model in only \recBestHundred{} even at the full 100
-(Figure~\ref{fig:sizing}). Different claims need different numbers of runs, and replication should be sized to the
-precision each one requires~\cite{arcuri2011practical}.
+formats. L6 (\TypeB): because a model can answer the same request differently, each cell (one model at one
+combination of token length, context depth and temperature) is run many times, and the number of runs decides which
+claims the data can support. We ran 100 per cell without asking how many each claim needed. To find out
+afterwards, we drew smaller samples from every cell and recorded how often the conclusion drawn from them matched
+the one drawn from all the data (Figure~\ref{fig:sizing}). The headline conclusions held jointly in
+\recJointForty{} of resamples at 40 runs per cell; which model was best held in only \recBestHundred{} even at
+100, because the two best models are nearly tied. Different claims need different numbers of runs, and replication
+should be sized to the precision each one requires~\cite{arcuri2011practical}.
 
 \input{figures/sizing}
 
