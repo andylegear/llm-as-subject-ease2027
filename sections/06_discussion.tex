@@ -80,8 +80,8 @@ benchmark runs (L10, L11), provider-specific tool adapters in agent benchmarks (
 studies that span months (L9). These are expectations to be tested, not findings.
 
 \paragraph{Implications}
-For \emph{researchers}, the lessons reduce to a check before scaling, summarised as a practitioner card in
-Figure~\ref{fig:card}: trace one run per provider and model from design to stored record, confirm the realised
+For \emph{researchers}, the lessons reduce to a check before scaling (the rules in Table~\ref{tab:lessons}):
+trace one run per provider and model from design to stored record, confirm the realised
 value of every factor, keep every response and attempt, and fix in advance which observation counts. For \emph{reviewers}, they suggest four questions a paper should answer: what
 reached each model, how non-answers were handled, what was retried, and which observation was kept when a run was
 repeated. For the \emph{authors of guidance}, they suggest pairing reporting items with a check that the reported
@@ -90,5 +90,3 @@ covers. For \emph{engineers building LLM-integrated software}, the same mechanis
 re-rolls an answer can inflate observed reliability (L11), a parameter dropped for some models can change behaviour without
 an error (L7), an unlogged served version can leave incidents undiagnosable (L9), and schema wording can change what an
 agent sends (L2). Our source study met each of them before it could answer its architectural question.
-
-\input{figures/practitioner_card}
