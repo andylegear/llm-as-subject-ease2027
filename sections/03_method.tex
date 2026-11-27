@@ -10,6 +10,9 @@ answered \RQ{3} and \RQ{4} (Sections~\ref{sec:coding} and~\ref{sec:checklist}).
 \subsection{The source study}\label{sec:source}
 The lessons come from a controlled experiment, reported separately~\cite{anonymous2027companion}, in which
 \nModels LLMs were asked to pass a freshly generated JSON Web Token (JWT) unchanged from one tool call to the next.
+The experiment was designed to inform an architectural decision for LLM-based agent systems: whether a credential
+can be passed through a model's tool calls or must bypass the model. Each type of failure implied a different
+mitigation, from validating the token where it is relayed to passing it outside the model altogether.
 A response counted as correct only if the submitted argument matched the token exactly. The \nRunsTool tool-call
 runs crossed five token lengths, three depths of preceding context and two temperatures, with 100 runs per cell and
 model. A further \nRunsText runs asked for the token in plain text, and \nRunsEco used production vocabulary in the
@@ -22,7 +25,10 @@ setting in which the lessons arose, and we report its results only where they sh
 We kept working notes during the study, which recorded \nFieldNotes lessons as they arose. After collection we
 audited the study itself: we recomputed results from the stored data, read the harness and repair code, and
 reconstructed a ledger of \nIncidents incidents, each classed as \emph{loud} if it raised an error when it happened
-and \emph{silent} if it did not. Each piece of evidence for a lesson's effect was graded:
+and \emph{silent} if it did not. One analyst also recorded where each incident originated: \nIncSoftware were defects
+in the harness, its adapters, its configuration or the analysis code; \nIncProvider arose from provider APIs, quotas or
+throttling; \nIncDesign from the design of the stimuli; and \nIncReporting from statistics or documentation. Each
+piece of evidence for a lesson's effect was graded:
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \emph{measured}: recomputed from retained data or code;
 \item \emph{bounded}: a conditional estimate or a range, where the data needed for a measurement were not kept;

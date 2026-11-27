@@ -12,6 +12,9 @@ artefacts; only five were complete enough to execute, and none of the five could
 reproduced~\cite{angermeir2026reflections}.
 
 Running such an experiment ourselves taught us that a completed run is not necessarily a trustworthy observation.
+Our experiment was a software engineering study, meant to inform an architectural decision: whether credentials can
+safely be relayed through an LLM's tool calls in agent tool chains. The harness that ran it was itself software,
+built, configured and repaired as such.
 Between the researcher's design and the analysed number lie the text the model reads, an adapter for each
 provider's API, parameters and output limits that some models accept and others ignore, a harness that stores what
 it can parse, and the scripts that repair what went wrong. In a conventional experiment most of this is fixed code.
@@ -44,7 +47,9 @@ of the instrument. Each can change what an experiment observes, and current guid
 ask researchers to check them.
 \end{quote}
 
-\noindent We investigate it through four research questions. The first two draw on our own study; the last two
+\noindent Because this instrument is research software, the checks it needs are familiar software engineering
+practice: end-to-end tests, interface contracts, configuration and version control, and logging. We investigate the
+statement through four research questions. The first two draw on our own study; the last two
 set the lessons against the literature.
 
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "total": 40,
-    "clean": 29,
-    "issues": 14
+    "total": 45,
+    "clean": 33,
+    "issues": 15
   },
   "references": [
     {
@@ -38,7 +38,7 @@
         {
           "severity": "HIGH",
           "code": "AUTHOR_LIST_MISMATCH",
-          "message": "Author list differs: missing: b\u00f6hme, mu\u00f1oz bar\u00f3n, martinez\u00a0montes; extra: bar\\'on, b\\\"ohme, montes",
+          "message": "Author list differs: missing: mu\u00f1oz bar\u00f3n, b\u00f6hme, martinez\u00a0montes; extra: bar\\'on, b\\\"ohme, montes",
           "detail": "Cited: ['Sebastian Baltes', 'Florian Angermeir', 'Chetan Arora', \"Marvin Mu\\\\~noz Bar\\\\'on\", 'Chunyang Chen', 'Lukas B\\\\\"ohme', 'Fabio Calefato', 'Neil Ernst', 'Davide Falessi', 'Brian Fitzgerald', 'Davide Fucci', 'Junda He', 'Christoph Treude', 'Marcos Kalinowski', 'Stefano Lambiase', 'Daniel Russo', 'Mircea Lungu', 'Cristina Martinez Montes', 'Lutz Prechelt', 'Paul Ralph', 'Rijnard van Tonder', 'Stefan Wagner']\nCrossRef: ['Baltes, Sebastian', 'Angermeir, Florian', 'Arora, Chetan', 'Mu\u00f1oz Bar\u00f3n, Marvin', 'Chen, Chunyang', 'B\u00f6hme, Lukas', 'Calefato, Fabio', 'Ernst, Neil', 'Falessi, Davide', 'Fitzgerald, Brian', 'Fucci, Davide', 'He, Junda', 'Treude, Christoph', 'Kalinowski, Marcos', 'Lambiase, Stefano', 'Russo, Daniel', 'Lungu, Mircea', 'Martinez\\xa0Montes, Cristina', 'Prechelt, Lutz', 'Ralph, Paul', 'van\\xa0Tonder, Rijnard', 'Wagner, Stefan']"
         }
       ],
@@ -70,6 +70,141 @@
         ],
         "year": "2027",
         "doi": "10.1007/s10664-026-10922-3"
+      }
+    },
+    {
+      "key": "barr2015oracle",
+      "title": "The Oracle Problem in Software Testing: A Survey",
+      "doi": "10.1109/TSE.2014.2372785",
+      "year": "2015",
+      "authors": [
+        "Earl T. Barr",
+        "Mark Harman",
+        "Phil McMinn",
+        "Muzammil Shahbaz",
+        "Shin Yoo"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "The Oracle Problem in Software Testing: A Survey",
+        "authors": [
+          "Barr, Earl T.",
+          "Harman, Mark",
+          "McMinn, Phil",
+          "Shahbaz, Muzammil",
+          "Yoo, Shin"
+        ],
+        "year": "2015",
+        "doi": "10.1109/tse.2014.2372785"
+      }
+    },
+    {
+      "key": "xu2015configuration",
+      "title": "Systems Approaches to Tackling Configuration Errors",
+      "doi": "10.1145/2791577",
+      "year": "2015",
+      "authors": [
+        "Tianyin Xu",
+        "Yuanyuan Zhou"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Systems Approaches to Tackling Configuration Errors",
+        "authors": [
+          "Xu, Tianyin",
+          "Zhou, Yuanyuan"
+        ],
+        "year": "2015",
+        "doi": "10.1145/2791577"
+      }
+    },
+    {
+      "key": "amershi2019software",
+      "title": "Software Engineering for Machine Learning: A Case Study",
+      "doi": "10.1109/ICSE-SEIP.2019.00042",
+      "year": "2019",
+      "authors": [
+        "Saleema Amershi",
+        "Andrew Begel",
+        "Christian Bird",
+        "Robert DeLine",
+        "Harald Gall",
+        "Ece Kamar",
+        "Nachiappan Nagappan",
+        "Besmira Nushi",
+        "Thomas Zimmermann"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Software Engineering for Machine Learning: A Case Study",
+        "authors": [
+          "Amershi, Saleema",
+          "Begel, Andrew",
+          "Bird, Christian",
+          "DeLine, Robert",
+          "Gall, Harald",
+          "Kamar, Ece",
+          "Nagappan, Nachiappan",
+          "Nushi, Besmira",
+          "Zimmermann, Thomas"
+        ],
+        "year": "2019",
+        "doi": "10.1109/icse-seip.2019.00042"
+      }
+    },
+    {
+      "key": "johanson2018software",
+      "title": "Software Engineering for Computational Science: Past, Present, Future",
+      "doi": "10.1109/MCSE.2018.021651343",
+      "year": "2018",
+      "authors": [
+        "Arne Johanson",
+        "Wilhelm Hasselbring"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Software Engineering for Computational Science: Past, Present, Future",
+        "authors": [
+          "Johanson, Arne",
+          "Hasselbring, Wilhelm"
+        ],
+        "year": "2018",
+        "doi": "10.1109/mcse.2018.021651343"
+      }
+    },
+    {
+      "key": "wohlin2024experimentation",
+      "title": "Experimentation in Software Engineering",
+      "doi": "10.1007/978-3-662-69306-3",
+      "year": "2024",
+      "authors": [
+        "Claes Wohlin",
+        "Per Runeson",
+        "Martin H\\\"ost",
+        "Magnus C. Ohlsson",
+        "Bj\\\"orn Regnell",
+        "Anders Wessl\\'en"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "AUTHOR_LIST_MISMATCH",
+          "message": "Author list differs: missing: h\u00f6st; extra: h\\\"ost",
+          "detail": "Cited: ['Claes Wohlin', 'Per Runeson', 'Martin H\\\\\"ost', 'Magnus C. Ohlsson', 'Bj\\\\\"orn Regnell', \"Anders Wessl\\\\'en\"]\nCrossRef: ['Wohlin, Claes', 'Runeson, Per', 'H\u00f6st, Martin', 'Ohlsson, Magnus C.', 'Regnell, Bj\u00f6rn', 'Wessl\u00e9n, Anders']"
+        }
+      ],
+      "crossref": {
+        "title": "Experimentation in Software Engineering",
+        "authors": [
+          "Wohlin, Claes",
+          "Runeson, Per",
+          "H\u00f6st, Martin",
+          "Ohlsson, Magnus C.",
+          "Regnell, Bj\u00f6rn",
+          "Wessl\u00e9n, Anders"
+        ],
+        "year": "2024",
+        "doi": "10.1007/978-3-662-69306-3"
       }
     },
     {
@@ -114,7 +249,7 @@
         {
           "severity": "HIGH",
           "code": "AUTHOR_LIST_MISMATCH",
-          "message": "Author list differs: missing: tony, moyon; extra: gorschek, moy\\'on constante",
+          "message": "Author list differs: missing: tony, moyon; extra: moy\\'on constante, gorschek",
           "detail": "Cited: ['Florian Angermeir', 'Maximilian Amougou', 'Mark Kreitz', 'Andreas Bauer', 'Matthias Linhuber', 'Davide Fucci', \"Moy\\\\'on Constante, Fabiola\", 'Daniel Mendez', 'Tony Gorschek']\nCrossRef: ['Angermeir, Florian', 'Amougou, Maximilian', 'Kreitz, Mark', 'Bauer, Andreas', 'Linhuber, Matthias', 'Fucci, Davide', 'Moyon, Fabiola', 'Mendez, Daniel', 'Tony, Gorschek']"
         }
       ],

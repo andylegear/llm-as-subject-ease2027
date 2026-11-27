@@ -33,7 +33,8 @@ same treatment. \textit{Rule.} Draw the path from the designed stimulus through 
 representation to the extracted, scored answer, and check every link for every provider. Aim for equivalent
 semantics rather than identical syntax, and report deliberate differences. \textit{What it means.} In a
 multi-provider comparison, part of what looks like a difference between models can be a difference between
-adapters; the comparison is only as fair as its least faithful adapter.
+adapters; the comparison is only as fair as its least faithful adapter. An end-to-end test for each provider,
+standard practice for integration code, would have exposed both differences.
 
 \paragraph{L2: Treat every model-visible word, including tool schemas, as stimulus (\TypeA)}
 In a conventional experiment the treatment is what the researcher manipulates. An LLM reads everything it is given,
@@ -43,7 +44,8 @@ identifier''. Many models decoded the token and submitted that identifier instea
 \nSubstRid of the \nSubst responses we classed as substitutions (\pctSubstRid), with no invented identifiers among
 them (measured). Sensitivity to prompt wording and format is well documented~\cite{sclar2024quantifying,
 mizrahi2024state}. What our case adds is that the description of a tool's parameter, written for developers, is
-prompt text too, and here it interacted with the content of the stimulus. \textit{Rule.} Inventory every
+prompt text too, and here it interacted with the content of the stimulus: an interface's documentation became
+part of its behaviour. \textit{Rule.} Inventory every
 model-visible string, including schemas, wrappers and padding; review each for meanings that could interact with
 the task; and control, vary or disclose them. \textit{What it means.} A label written for convenience became an
 uncontrolled treatment, and what we scored as a failure was arguably the model following the description it was
@@ -70,7 +72,8 @@ abstentions (\nAbstMis of \nAbst) belonged to other categories: \nMisTrunc were 
 substitutions and \nMisRefusal refusals. The headline failure rate moved by only
 \dfrStrictDelta{} points; but counting only corrupted tokens as defects, rather than every failure to relay the
 token, lowered it by \dfrCorrOnlyDelta{} points and turned the worst model into the best (Kendall's
-$\tau_b=\tauCorrOnly$; measured). Construct definitions deserve the attention software engineering methodology
+$\tau_b=\tauCorrOnly$; measured). Deciding what counts as a failure is the test-oracle problem~\cite{barr2015oracle},
+and construct definitions deserve the attention software engineering methodology
 already gives them~\cite{ralph2018construct}: for LLM outputs, the definition of failure moved our failure rate
 more than any operational error did. L5 (\TypeA): we generated a fresh token for every run, and all \nRunsAll were unique.
 This reduces exact-instance contamination~\cite{sainz2023nlp,jain2025livecodebench} but cannot exclude memorised
@@ -95,7 +98,9 @@ reasoning models failed, the fix was to stop sending the parameter to them, whil
 the analysis kept both temperatures. As a result, \nNoTempRuns runs labelled 0.0 or 0.7 ran at the provider's
 default (measured from code). Pooling them diluted the estimated temperature effect from \tempEffectSupported{}
 points across the 14 models that accept the parameter to \tempEffectPooled{} points across all \nModels, an
-understatement of \tempDilution{} (measured). A loud error had been replaced by a silent mislabel. Temperature is a
+understatement of \tempDilution{} (measured). A loud error had been replaced by a silent mislabel. Configuration
+errors are a leading cause of failures in software systems~\cite{xu2015configuration}; this one raised none.
+Temperature is a
 meaningful factor~\cite{renze2024effect}, and setting it to zero does not make a model
 deterministic~\cite{ouyang2025empirical}; neither matters if the setting never reaches the model. \textit{Rule.}
 Before scaling, confirm for each model that each factor level is accepted and applied; record the realised value
@@ -124,7 +129,8 @@ our \nModels model identifiers named a dated version, and the served version was
 that the models stayed the same throughout collection (provenance evidence only). \textit{Rule.} Pin dated
 identifiers where providers offer them; store the requested and the served model identifier and the date with
 every run; and smoke-test each model's request and response contract before scaling and after any change.
-\textit{What it means.} A model name is a pointer, not a fixed subject of study. The evidence for this lesson is
+\textit{What it means.} A hosted model is an external dependency that its provider can change without a version
+change, and a model name is a pointer, not a fixed subject of study. The evidence for this lesson is
 the weakest of the twelve precisely because the record that would show drift was never kept, a pattern we return to
 in Section~\ref{sec:discussion}.
 
@@ -139,7 +145,7 @@ one. That model's failure rate is \dfrKept{} as kept and \dfrRule{} under the do
 best changes with it (measured). Variation between runs of randomised algorithms is long
 established~\cite{arcuri2011practical}. The specific hazard here is that a resumable harness, written for
 engineering robustness, can create duplicate observations and then leave an unexamined clean-up to choose among
-them. \textit{Rule.} Claim each run atomically so that it executes once. If duplicates occur, keep them all, decide
+them. \textit{Rule.} Claim each run atomically, as any job queue must, so that it executes once. If duplicates occur, keep them all, decide
 before looking at outcomes which one counts, and apply that rule identically in collection, repair and analysis.
 \textit{What it means.} Which duplicate is kept is an analysis decision with the power to change a ranking.
 
