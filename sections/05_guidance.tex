@@ -1,7 +1,66 @@
-% Section 5: Guidance and documentation (RQ3, RQ4; C3, C4). Plan step 3.
+% Section 5: Guidance and documentation (RQ3, RQ4; C3, C4).
+% Sources: p3_10_lesson_guidance.csv; groundingOptionDSubExperiment/analysis/COMBINED_ANALYSIS.md sec. 3.3, 4, 9.2, 13.1.
 
 \section{What Guidance Advises and Studies Document}\label{sec:guidance}
 
-\draftnote{Table 3: lesson by Baltes, Sallou and checklist count; \nExplicit explicit, \nPartial partial,
-\nNeither neither; the ``report, but do not check'' pattern; execution-related items \execYes/\execCells{}
-(\execPct) against methods hygiene \hygYes/\hygCells{} (\hygPct); good reporting examples from the corpus.}
+This section answers \RQ{3} and \RQ{4} and delivers \Contrib{3} and \Contrib{4}. The codes and counts for each
+lesson are in Table~\ref{tab:lessons}; the checklist items are in Table~\ref{tab:checklist}.
+
+\subsection{What the guidance advises (RQ3)}\label{sec:rq3}
+Of the twelve lessons, \nExplicit are explicitly advised by at least one of the two documents (L4, L5, L6, L9),
+\nPartial only in part (L1, L2, L3, L7, L8, L12), and \nNeither by neither (L10, L11). Baltes et
+al.~\cite{baltes2026guidelines} provide most of the coverage; Sallou et al.~\cite{sallou2024breaking} explicitly
+advise two lessons (L5, L9) and partly two more (L4, L6). Two patterns stand out.
+
+\paragraph{Coverage thins out as a study proceeds}
+The six design lessons are all advised at least in part, three of them explicitly. Of the three lessons about
+checking the experiment before scaling it, one is explicitly advised. Of the three about collecting and freezing
+observations, two are advised by neither document and the third only in part. Both documents name the underlying
+problem of the last stage: Baltes et al.\ discuss non-deterministic outputs among the limitations and mitigations
+researchers should report (Section~5.8), and Sallou et al.\ describe output variability as a threat to
+reproducibility (Section~2.3). Neither says what to do when a run executes twice or a failed call is retried, which is where our
+study's selection effects arose (L10, L11).
+
+\paragraph{The guidance asks researchers to report what the lessons ask them to check}
+Each of the six partial codes rests mainly on a reporting requirement. Baltes et al.\ write that ``researchers should report all
+configuration values, even if they used the defaults'' (Section~5.2); following that advice in our study would have
+reported two temperatures for models that never received one (L7). They ask that researchers ``must describe each
+component's role and the data flow between them'' (Section~5.3), which documents the adapters without checking that
+they deliver an equivalent treatment (L1). They ask researchers to ``perform an error analysis by categorizing the
+failures observed'' (Section~5.5), which presupposes that the harness kept the non-answers to be categorised (L3).
+Reporting is necessary for others to judge a study, but a report records what the researcher believed was set, not
+what reached the model.
+
+\subsection{What studies document (RQ4)}\label{sec:rq4}
+Execution practices are rarely documented. Across the \nEligible papers, the five execution items were documented
+in \execYes of \execCells item--paper cells (\execPct), against \hygYes of \hygCells (\hygPct) for the six
+methods-hygiene items (Table~\ref{tab:checklist}). No execution item was documented by more than five papers; the
+least documented hygiene item was documented by 11. \nExecNone papers documented none of the five execution
+practices, and \nPapersHygMore documented a larger share of hygiene than of execution items, none the reverse. The
+contrast does not depend on how uncertain judgements are treated: crediting every uncertain execution label and
+discarding every uncertain hygiene label still leaves a gap of \gapAdversarial points. Nor does it reflect a poorly
+reported sample. On the reporting fields Angermeir et al.\ coded, our papers are the better-documented part of their
+ICSE~2024 set, reporting the temperature in \tempReportedPct of cases against \tempReportedRestPct for the other
+papers, so the counts are, if anything, an upper bound for the venue.
+
+At the level of lessons, five of the seven with a directly matching item are documented by fewer than one paper in
+five: L3 by one paper, L7 and L9 by three, L8 by four and L12 by five. L4 and L5 are documented more often, by 20
+and 15 papers, and both are explicitly advised. L9 shows the limit of that link: it is explicitly advised by both
+documents, and \versionReportedPct of our papers name a model version on Angermeir et al.'s coding, yet only three
+describe how a change of model was detected or handled.
+
+Brief documentation is possible. Pan et al.\ report that ``we found nine instances (all from Click) where the
+translated files contained natural-language text explaining the translation of the source file is infeasible or a
+non-trivial task for GPT-4''~\cite{pan2024lost}, which separates non-answers from wrong translations (L3). Jiang et
+al.\ ``fix the API version and model version and set both temperature and top\_p to zero'' and still ``observed
+occasional differences in the LLM response even for the same request''~\cite{jiang2024xpert} (L9, L10). Huang et
+al.\ state that reproducing one crash ``requires sending approximately 42.6 prompts (4939.7 tokens), with an
+estimated cost of around 0.01 USD''~\cite{huang2024crashtranslator} (L12). Each takes a sentence.
+
+\subsection{Answers to RQ3 and RQ4}\label{sec:rq34}
+\textbf{\RQ{3}.} The guidance explicitly advises a third of the lessons, mostly those that concern design, and
+advises none of the lessons about how repeated and retried runs become data. Where it covers a lesson only in part,
+it typically asks researchers to report a setting without asking them to check that it took effect.
+\textbf{\RQ{4}.} Execution practices are documented in \execPct of item--paper cells, against \hygPct for methods
+hygiene; five of the seven lessons with a matching item are documented by fewer than one paper in five. These are
+counts of what papers report, not of what their authors did.

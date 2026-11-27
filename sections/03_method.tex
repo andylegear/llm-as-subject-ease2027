@@ -1,10 +1,79 @@
-% Section 3: Study and method. Plan step 3.
+% Section 3: Study and method.
+% Sources: companion design (anonymised); mainAnalysis/COMBINED_ANALYSIS.md sec. 5, 8;
+% groundingOptionDSubExperiment/analysis/COMBINED_ANALYSIS.md sec. 3-5; data/eligibility.csv.
 
 \section{Study and Method}\label{sec:method}
 
-\draftnote{3.1 the source study (cited anonymously~\cite{anonymous2027companion}), context only; 3.2 from
-\nFieldNotes field notes to \nLessons lessons: audit, evidence grades (measured, bounded, provenance), the A/B
-inclusion rule; 3.3 guidance coding (\RQ{3}); 3.4 documentation check (\RQ{4}): \nCorpusRows ICSE 2024 rows,
-\nMainTrack main track, \nWithExperiment with experiments, \nEligible eligible (\nBenchmark benchmark LLMs,
-\nToolPapers evaluate LLM-based tools), \nChecklist-item checklist, LLM judge calibrated on \nCalib human-coded
-papers.}
+This section describes where the lessons come from (Sections~\ref{sec:source} and~\ref{sec:derivation}) and how we
+answered \RQ{3} and \RQ{4} (Sections~\ref{sec:coding} and~\ref{sec:checklist}).
+
+\subsection{The source study}\label{sec:source}
+The lessons come from a controlled experiment, reported separately~\cite{anonymous2027companion}, in which
+\nModels LLMs were asked to pass a freshly generated JSON Web Token (JWT) unchanged from one tool call to the next.
+A response counted as correct only if the submitted argument matched the token exactly. The \nRunsTool tool-call
+runs crossed five token lengths, three depths of preceding context and two temperatures, with 100 runs per cell and
+model. A further \nRunsText runs asked for the token in plain text, and \nRunsEco used production vocabulary in the
+prompt and tool schema, giving \nRunsAll runs in all. Fifteen models were reached through their providers' APIs and
+one ran locally. A single harness drove them through one adapter per provider, stored each result in a database and
+could resume after an interruption. The companion paper reports the relay results. Here the study is only the
+setting in which the lessons arose, and we report its results only where they show what a problem did to the data.
+
+\subsection{From field notes to lessons}\label{sec:derivation}
+We kept working notes during the study, which recorded \nFieldNotes lessons as they arose. After collection we
+audited the study itself: we recomputed results from the stored data, read the harness and repair code, and
+reconstructed a ledger of \nIncidents incidents, each classed as \emph{loud} if it raised an error when it happened
+and \emph{silent} if it did not. Each piece of evidence for a lesson's effect was graded:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{measured}: recomputed from retained data or code;
+\item \emph{bounded}: a conditional estimate or a range, where the data needed for a measurement were not kept;
+\item \emph{provenance}: only the absence of a record can be shown.
+\end{itemize}
+Claims that rested only on the working notes were not used as evidence. The audit changed the notes substantially.
+One early lesson, for example, explained an apparently non-monotonic effect of token length through tokenisation;
+the effect disappeared once the realised token lengths were checked, because a generator had silently missed its
+length target.
+
+We then applied a test of scope. A lesson was kept only if the problem arises because the subject of study is an
+LLM (type \TypeA) or if it is a familiar experimental practice that an LLM breaks in a new or worse way (type
+\TypeB). Lessons that would apply to any system under test, such as piloting, archiving a replication package or
+checking that every log field is populated, were set aside: they matter, but they are not about the subject. Two
+pairs of closely related lessons were merged. The result is the \nLessons lessons of Table~\ref{tab:lessons},
+seven of type \TypeA and five of type \TypeB, each backed by graded evidence of its effect on our data.
+
+\subsection{Guidance coding (RQ3)}\label{sec:coding}
+We coded each lesson's rule against the two guidance documents written for LLM studies in software engineering:
+the guidelines of Baltes et al.~\cite{baltes2026guidelines} and the threats paper of Sallou et
+al.~\cite{sallou2024breaking}. A lesson is \emph{explicitly} advised if a document recommends the practice in the
+lesson's rule; \emph{partly} advised if it recommends reporting the relevant information or a neighbouring practice,
+but not the practice itself; and not advised otherwise. A document that names the underlying threat without
+advising a remedy was coded as not advising it. For every code we recorded the supporting passage and its section.
+A lesson's overall code is the stronger of its two codes. One author coded all lessons; the passages are in the
+archive, so that each code can be checked.
+
+\subsection{Documentation check (RQ4)}\label{sec:checklist}
+\paragraph{Corpus}
+Angermeir et al.\ compiled the LLM papers of ICSE~2024 and ASE~2024 for a reproducibility study and released the
+workbook~\cite{angermeir2026reflections,angermeir2025data}. We took its \nCorpusRows ICSE~2024 rows. Of these,
+\nMainTrack are main-track papers and \nWithExperiment of those perform an experiment. A paper was eligible if its
+evaluation quantitatively measures the outputs of a prompted generative LLM, either directly or as the core of an
+LLM-based tool. Two LLM screening passes proposed decisions; the \nBorderline papers on which they disagreed or were
+uncertain were decided by an author, and all were excluded: five evaluate fine-tuned smaller language models, and
+six were judged not to measure an LLM's own outputs, including one study of students using an LLM. This left
+\nEligible papers, \nBenchmark of which benchmark LLMs and \nToolPapers evaluate LLM-based tools. Because they are
+all the eligible papers of one venue and year, counts over them describe that set rather than estimate a wider
+population.
+
+\paragraph{Checklist and judge}
+We assessed each paper against a \nChecklist-item checklist derived from the working notes
+(Table~\ref{tab:checklist}). An item is met if the paper body \emph{documents} the practice; artefacts were not
+inspected, so ``no'' means ``not reported'', not ``not done''. An LLM judge (\judgeModel, at the provider's default
+temperature, which this model does not let callers change) read each paper and returned yes, no or unclear for every
+item, with a supporting quote. One author coded \nCalib papers independently and adjudicated each disagreement with
+the judge. On these papers the judge agreed with the adjudicated reference with Cohen's $\kappa=\kappaJudge$ over
+three classes and $\kappa=\kappaJudgeBin$ over yes against not-yes. The calibration papers are not a random sample:
+five were chosen because the judge had marked a rare item in them as present or uncertain. We report the \emph{hybrid} basis, which uses the
+adjudicated reference for the \nCalib coded papers and the judge for the other 20, and we treat ``unclear'' as not
+documented. The items fall into three groups: five \emph{execution} items about how runs were carried out, six
+\emph{methods-hygiene} items familiar from general experimental guidance, and two in between.
+
+\input{tables/checklist}

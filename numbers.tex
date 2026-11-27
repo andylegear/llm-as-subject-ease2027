@@ -106,7 +106,16 @@
 \defnum{\nBenchmark}{14}
 \defnum{\nToolPapers}{16}
 \defnum{\nCalib}{10}
-\defnum{\kappaJudge}{0.70}
+\defnum{\kappaJudge}{0.70}             % 3-class, judge vs adjudicated reference (gA sec. 5.1)
+\defnum{\kappaJudgeBin}{0.81}          % yes vs not-yes
+\defnum{\judgeModel}{gpt-5.5-2026-04-23}
+\defnum{\nBorderline}{11}
+\defnum{\nExecNone}{17}                % papers documenting none of the five execution items (gA sec. 13.1)
+\defnum{\nPapersHygMore}{29}           % papers with larger hygiene than execution share; 0 reverse, 1 tie
+\defnum{\gapAdversarial}{37}           % pp, uncertain execution labels -> yes, hygiene -> no (gA sec. 4.3)
+\defnum{\tempReportedPct}{50\%}        % our 30 papers reporting temperature (Angermeir codes; gA sec. 3.3)
+\defnum{\tempReportedRestPct}{19\%}    % the other 48 papers in Angermeir's ICSE 2024 Infos sheet
+\defnum{\versionReportedPct}{60\%}     % our 30 papers naming a model version (Angermeir codes; gA sec. 3.3)
 \defnum{\nChecklist}{13}
 \defnum{\execYes}{14}
 \defnum{\execCells}{150}
@@ -116,3 +125,7 @@
 \defnum{\hygPct}{55.6\%}
 \defnum{\nDirectItem}{7}
 \defnum{\nRare}{5}
+
+% --- Own report of the source study against the checklist (gA sec. 10.1; analyst-coded) ---
+\defnum{\ownTotal}{9}
+\defnum{\ownExec}{2}
