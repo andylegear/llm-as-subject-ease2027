@@ -18,7 +18,9 @@ answers before scaling, and a description in the paper of how it delivers and re
 
 \paragraph{The failures that destroy evidence also hide it}
 \nSilent of our \nIncidents incidents raised no error, and \nSilentAudit of them were found only by the audit,
-\lagSilentAudit{} after they happened. Loud failures were fixed quickly, but the fix could itself be silent: when
+\lagSilentAudit{} after they happened (Table~\ref{tab:incidents}). Every incident in design, instrumentation,
+analysis and reporting was silent; only during execution, where APIs and processes fail visibly, were loud
+incidents common. Loud failures were fixed quickly, but the fix could itself be silent: when
 requests that set a temperature failed for two models, the parameter was dropped and the labels kept (L7). The silent problems are also
 the hardest to evidence. The lessons most specific to LLMs, on hidden reasoning tokens (L8) and on models changing
 behind a name (L9), rest on bounded or provenance evidence, because the stop reasons and served versions that would
@@ -26,6 +28,8 @@ show the problem were never stored. We read this not as a weakness of those less
 of this kind can only be shown if the study recorded more than it planned to analyse. Full responses, stop reasons,
 requested and served model identifiers, usage and every attempt cost little to store at collection time and cannot
 be recovered afterwards.
+
+\input{tables/incidents}
 
 \paragraph{Reporting a setting is not checking it}
 The guidance covers six lessons only in part, and in each case it asks researchers to report something the lesson
@@ -52,12 +56,15 @@ log.
 
 \paragraph{Rates are robust; rankings and composition are not}
 Our headline failure rate barely moved under any of the problems: by \dfrStrictDelta{} points after the label census
-and by \dfrReRollDelta{} after restoring re-rolled outcomes. What moved were the claims built on it. Which model
+and by \dfrReRollDelta{} after restoring re-rolled outcomes (Table~\ref{tab:scenarios}). What moved were the claims
+built on it. The two best models differ by \topFailA and \topFailB failures in 3,000 runs each, so which model
 ranked first depended on the de-duplication rule (L10) and on the re-rolled outcomes (L11); what the failures were
 depended on the parser and the tool description (L2, L3, L4); and whether temperature had an effect depended on
 whether it was ever set (L7). A change of definition moved the rate itself by \dfrCorrOnlyDelta{} points and turned
 the worst model into the best (L4). A study that claims a rate can tolerate more of these problems than a study that
-claims a ranking, and the replication needed for a ranking is far greater (L6). Stating the type of each claim, and
+claims a ranking, and the replication needed for a ranking is far greater: in our data, 40 runs per cell recovered
+the headline conclusions in \recJointForty{} of resamples, but 100 identified the best model in only
+\recBestHundred{} (Table~\ref{tab:sizing}). Stating the type of each claim, and
 checking it against the plausible alternatives for definition, duplicates and retries, is cheap compared with
 discovering afterwards that it depended on one of them.
 

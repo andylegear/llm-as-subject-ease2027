@@ -66,7 +66,8 @@ the harness found nothing to parse, not what the model did.
 \paragraph{L4 to L6 in brief}
 L4 (\TypeB) applies a familiar practice, defining and inspecting an outcome taxonomy, to open-ended LLM responses.
 Our classifier reproduced all stored labels, yet a census relabelled \nRelabel rows and found that \pctAbstMis of
-abstentions (\nAbstMis of \nAbst) belonged to other categories. The headline failure rate moved by only
+abstentions (\nAbstMis of \nAbst) belonged to other categories: \nMisTrunc were truncated tokens, \nMisSubst
+substitutions and \nMisRefusal refusals. The headline failure rate moved by only
 \dfrStrictDelta{} points; but counting only corrupted tokens as defects, rather than every failure to relay the
 token, lowered it by \dfrCorrOnlyDelta{} points and turned the worst model into the best (Kendall's
 $\tau_b=\tauCorrOnly$; measured). Construct definitions deserve the attention software engineering methodology
@@ -74,9 +75,11 @@ already gives them~\cite{ralph2018construct}: for LLM outputs, the definition of
 more than any operational error did. L5 (\TypeA): we generated a fresh token for every run, and all \nRunsAll were unique.
 This reduces exact-instance contamination~\cite{sainz2023nlp,jain2025livecodebench} but cannot exclude memorised
 formats. L6 (\TypeB): a retrospective bootstrap recovered our headline conclusions jointly in \recJointForty{} of
-resamples at 40 runs per cell and \recJointSixty{} at 60, but identified the best model in only \recBestHundred{}
-even at the full 100. Different claims need different numbers of runs, and replication should be sized to the
+resamples at 40 runs per cell, but identified the best model in only \recBestHundred{} even at the full 100
+(Table~\ref{tab:sizing}). Different claims need different numbers of runs, and replication should be sized to the
 precision each one requires~\cite{arcuri2011practical}.
+
+\input{tables/sizing}
 
 \subsection{Check the experiment before scaling it}\label{sec:check}
 
@@ -100,7 +103,8 @@ reported a temperature that never took effect. Reporting a setting is not the sa
 Output limits are counted in tokens of each model's own tokenizer, and reasoning models spend hidden tokens from the
 same budget before they produce visible output. Our limits assumed \cptAssumed{} characters per token, a rule of
 thumb for English prose. The tokens we asked models to relay measure \cptJwt{} characters per token with OpenAI's
-offline tokenizers, so the limits underestimated the need by a factor of \cptError{} (measured). High-entropy
+offline tokenizers, against \cptProse{} for English prose, so the limits underestimated the need by a factor of
+\cptError{} (measured). High-entropy
 strings and code tokenize differently from prose~\cite{chirkova2023codebpe}. Truncations followed in the longest
 inputs, and one reasoning model returned \nEmptyReasoning empty objects with latencies consistent with an
 exhausted budget; because stop reasons were not stored, this attribution remains bounded. \textit{Rule.} Set limits
@@ -164,8 +168,11 @@ answer (L3); its output is counted in tokens, some of them hidden (L8); and it m
 stochastic, so that reruns, retries and repairs become sampling decisions.
 
 \textbf{\RQ{2}.} The headline failure rate was robust: correcting the labels moved it by \dfrStrictDelta{} points
-and restoring re-rolled outcomes by \dfrReRollDelta{}. What the problems changed were the composition of failures
-(L2, L3, L4), which model ranked first (L10, L11) and whether a factor was manipulated at all (L7). The largest
+and restoring re-rolled outcomes by \dfrReRollDelta{} (Table~\ref{tab:scenarios}). What the problems changed were
+the composition of failures (L2, L3, L4), which model ranked first (L10, L11), which changed in all four scenarios
+that touch those lessons, and whether a factor was manipulated at all (L7). The largest
 single change came from a definition rather than an error (L4). Several effects can only be bounded because the
 record that would measure them was never kept (L3, L8, L9, L12): \nSilentAudit of the \nIncidents incidents we
 reconstructed were first documented by our audit, \lagSilentAudit{} after they occurred.
+
+\input{tables/scenarios}
