@@ -25,7 +25,7 @@ setting in which the lessons arose, and we report its results only where they sh
 We kept working notes during the study, which recorded \nFieldNotes lessons as they arose. After collection we
 audited the study itself: we recomputed results from the stored data, read the harness and repair code, and
 reconstructed a ledger of \nIncidents incidents, each classed as \emph{loud} if it raised an error when it happened
-and \emph{silent} if it did not. One analyst also recorded where each incident originated: \nIncSoftware were defects
+and \emph{silent} if it did not, or \emph{mixed} if it was silent in some runs or arms and loud in others. One analyst also recorded where each incident originated: \nIncSoftware were defects
 in the harness, its adapters, its configuration or the analysis code; \nIncProvider arose from provider APIs, quotas or
 throttling; \nIncDesign from the design of the stimuli; and \nIncReporting from statistics or documentation. Each
 piece of evidence for a lesson's effect was graded:
@@ -34,7 +34,8 @@ piece of evidence for a lesson's effect was graded:
 \item \emph{bounded}: a conditional estimate or a range, where the data needed for a measurement were not kept;
 \item \emph{provenance}: only the absence of a record can be shown.
 \end{itemize}
-Claims that rested only on the working notes were not used as evidence. The audit changed the notes substantially.
+Claims that rested only on the working notes were not used as evidence; the incidents known only from the notes,
+all from piloting, are counted in the ledger, but no effect we report rests on them. The audit changed the notes substantially.
 One early lesson, for example, explained an apparently non-monotonic effect of token length through tokenisation;
 the effect disappeared once the realised token lengths were checked, because a generator had silently missed its
 length target.
@@ -47,14 +48,16 @@ pairs of closely related lessons were merged. The result is the \nLessons lesson
 seven of type \TypeA and five of type \TypeB, each backed by graded evidence of its effect on our data.
 
 \subsection{Guidance coding (RQ3)}\label{sec:coding}
-We coded each lesson's rule against the two guidance documents written for LLM studies in software engineering:
+We coded each lesson's rule against the two guidance documents that address LLM studies in software engineering as
+a whole:
 the guidelines of Baltes et al.~\cite{baltes2026guidelines} and the threats paper of Sallou et
 al.~\cite{sallou2024breaking}. A lesson is \emph{explicitly} advised if a document recommends the practice in the
 lesson's rule; \emph{partly} advised if it recommends reporting the relevant information or a neighbouring practice,
 but not the practice itself; and not advised otherwise. A document that names the underlying threat without
 advising a remedy was coded as not advising it. For every code we recorded the supporting passage and its section.
-A lesson's overall code is the stronger of its two codes. One author coded all lessons; the passages are in the
-archive, so that each code can be checked.
+A lesson's overall code is the stronger of its two codes; Table~\ref{tab:lessons} also shows each document's code.
+One author coded all lessons and no second coder was available; the passages are in the archive, so that each code
+can be checked.
 
 \subsection{Documentation check (RQ4)}\label{sec:checklist}
 \paragraph{Corpus}
@@ -62,7 +65,8 @@ Angermeir et al.\ compiled the LLM papers of ICSE~2024 and ASE~2024 for a reprod
 workbook~\cite{angermeir2026reflections,angermeir2025data}. We took its \nCorpusRows ICSE~2024 rows. Of these,
 \nMainTrack are main-track papers and \nWithExperiment of those perform an experiment. A paper was eligible if its
 evaluation quantitatively measures the outputs of a prompted generative LLM, either directly or as the core of an
-LLM-based tool. Two LLM screening passes proposed decisions; the \nBorderline papers on which they disagreed or were
+LLM-based tool. Two screening passes with the judge model described below proposed decisions, one on whether a
+paper measures a prompted LLM's outputs and one on the kind of study; the \nBorderline papers on which they disagreed or were
 uncertain were decided by an author, and all were excluded: five evaluate fine-tuned smaller language models, and
 six were judged not to measure an LLM's own outputs, including one study of students using an LLM. This left
 \nEligible papers, \nBenchmark of which benchmark LLMs and \nToolPapers evaluate LLM-based tools. Because they are
@@ -74,17 +78,21 @@ We assessed each paper against a \nChecklist-item checklist. Each item was writt
 working notes, so it can be traced to the lessons those notes became; the archive gives the mapping. An item is met
 if the paper body \emph{documents} the practice; artefacts were not
 inspected, so ``no'' means ``not reported'', not ``not done''. An LLM judge (\judgeModel, at the provider's default
-temperature, which this model does not let callers change) read each paper and returned yes, no or unclear for every
+temperature, which this model does not let callers change) read each paper once, with the final item wording, and
+returned yes, no or unclear for every
 item, with a supporting quote. One author coded \nCalib papers independently and adjudicated each disagreement with
-the judge. On these papers the judge agreed with the adjudicated reference with Cohen's $\kappa=\kappaJudge$ over
-three classes and $\kappa=\kappaJudgeBin$ over yes against not-yes. The calibration papers are not a random sample:
+the judge; these papers were thus also read in full by a human, while the other 20 were not individually checked. On these papers the judge agreed with the adjudicated reference with Cohen's $\kappa=\kappaJudge$ over
+three classes and $\kappa=\kappaJudgeBin$ over yes against not-yes; per item, three-class agreement ranged from
+\kappaItemMin to \kappaItemMax, and six items fell below 0.70: four execution items (Q1, Q3, Q6, Q8), Q10 and Q12. The calibration papers are not a random sample:
 five were chosen because the judge had marked a rare item in them as present or uncertain. We report the \emph{hybrid} basis, which uses the
 adjudicated reference for the \nCalib coded papers and the judge for the other 20, and we treat ``unclear'' as not
-documented. Two items, on trends across levels of an input characteristic and on pilot runs, measure practices
+documented. Two items (Q7, Q11), on trends across levels of an input characteristic and on pilot runs, measure practices
 whose lessons fell outside our scope test; their results are reported only in the archive. Of the remaining eleven
 (Table~\ref{tab:checklist}), five are \emph{execution} items about how runs were carried out, five are
 \emph{methods-hygiene} items familiar from general experimental guidance, and one, on production realism, serves only
 as a neighbouring item for L2. An item measures a lesson \emph{directly} if it asks about the practice in the
-lesson's rule, and is a \emph{neighbouring} item if it asks about a related practice.
+lesson's rule, and is a \emph{neighbouring} item if it asks about a related practice. Q5, for example, asks whether
+model or API changes, including parameters some models do not support, were detected or handled, so it measures L7
+and L9 directly; Q9 asks how contamination was discussed or mitigated, and fresh stimuli are one mitigation (L5).
 
 \input{tables/checklist}

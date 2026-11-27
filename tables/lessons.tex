@@ -1,49 +1,58 @@
 \begin{table*}[t]
 \caption{The twelve lessons by study stage. Type \TypeA: the problem arises because the subject of study is an
-LLM. Type \TypeB: a familiar practice that an LLM breaks in a specific way. Grade of the evidence for the effect in
-our study: \emph{meas.}\ measured, \emph{bnd.}\ bounded, \emph{prov.}\ provenance only (Section~\ref{sec:method}).
-Guidance: coverage in Baltes et al.~\cite{baltes2026guidelines} / Sallou et al.~\cite{sallou2024breaking}
-(\emph{exp.}\ explicit, \emph{part.}\ partial, \emph{no}\ neither; Section~\ref{sec:guidance}). Documented: papers out of
-\nEligible documenting the checklist item that measures the lesson's practice (\RQ{4}; Table~\ref{tab:checklist}); in
-parentheses, papers documenting only a neighbouring item; none: no item. Bold: expanded in the text.}
+LLM. Type \TypeB: a familiar practice that an LLM breaks in a specific way. Prior: work that already states the
+lesson's underlying principle; the lesson adds how the problem enters an LLM harness and its effect on our data.
+Grade of the evidence that the problem occurred / for its effect on our data: \emph{meas.}\ measured, \emph{bnd.}\
+bounded, \emph{prov.}\ provenance only, --: effect not quantified (Section~\ref{sec:method}). Guidance: coverage in
+Baltes et al.~\cite{baltes2026guidelines} / Sallou et al.~\cite{sallou2024breaking} (\emph{exp.}\ explicit,
+\emph{part.}\ partial, \emph{no}\ neither; Section~\ref{sec:guidance}). Documented: papers out of \nEligible
+documenting the checklist item that measures the lesson's practice, or either item where there are two (\RQ{4};
+Table~\ref{tab:checklist}); in parentheses, papers documenting only a neighbouring item; none: no item. Bold:
+expanded in the text.}
 \label{tab:lessons}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}lcp{4.6cm}Xccc@{}}
+\begin{tabularx}{\textwidth}{@{}lcp{4.3cm}Xcccc@{}}
 \toprule
-& Type & Rule & What it did to our data & Grade & Guidance & Documented \\
+& Type & Rule & What it did to our data & Prior & Grade & Guidance & Documented \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Design the behaviour you intend to measure (Section~\ref{sec:design})}} \\
+\multicolumn{8}{@{}l}{\emph{Design the behaviour you intend to measure (Section~\ref{sec:design})}} \\
 \textbf{L1} & \TypeA & \textbf{Trace stimulus to scored answer for every provider} & \nTextToolResult runs received the tool
-result as user text; only one provider's models were required to call the tool & meas. & part. / no & (23) \\
+result as user text; only one provider's models were required to call the tool &
+\cite{yang2024sweagent,patil2025berkeley} & meas./-- & part. / no & (23) \\
 \textbf{L2} & \TypeA & \textbf{Treat every model-visible word, including tool schemas, as stimulus} & \pctSubstRid of
-substitutions submitted the identifier decoded from the token, matching the parameter's description & meas. &
-part. / no & (11; 1) \\
+substitutions submitted the identifier decoded from the token, matching the parameter's description &
+\cite{sclar2024quantifying,faghih2025tool} & meas./meas. & part. / no & (11; 1) \\
 \textbf{L3} & \TypeA & \textbf{Keep refusals and non-answers; code them separately} & \nRefusalCensus refusals where
-the labels showed \nRefusalLabel; in the tool arms refusals could not be observed & meas. & part. / no & 1 \\
+the labels showed \nRefusalLabel; in the tool arms refusals could not be observed &
+\cite{rottger2024xstest,kirichenko2025abstentionbench} & meas./bnd. & part. / no & 1 \\
 L4 & \TypeB & Define and inspect the taxonomy of open-ended outputs; report definition sensitivity & \pctAbstMis of
-abstentions mislabelled; the defect definition moved the rate by \dfrCorrOnlyDelta{} points & meas. & exp. / part. &
-20 \\
+abstentions mislabelled; the defect definition moved the rate by \dfrCorrOnlyDelta{} points &
+\cite{ralph2018construct,barr2015oracle} & meas./meas. & exp. / part. & 20 \\
 L5 & \TypeA & Generate fresh stimuli per run to limit training-data contamination & all \nRunsAll tokens unique;
-contamination reduced, not excluded & meas. & exp. / exp. & 15 \\
+contamination reduced, not excluded & \cite{sainz2023nlp,jain2025livecodebench} & meas./-- & exp. / exp. & 15 \\
 L6 & \TypeB & Size replication to the precision each claim needs from a stochastic model & headline recovered at 40
-runs per cell; best model at 100 only \recBestHundred{} & meas. & exp. / part. & none \\
+runs per cell; best model at 100 only \recBestHundred{} & \cite{arcuri2011practical} & meas./meas. & exp. / part. &
+none \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Check the experiment before scaling it (Section~\ref{sec:check})}} \\
+\multicolumn{8}{@{}l}{\emph{Check the experiment before scaling it (Section~\ref{sec:check})}} \\
 \textbf{L7} & \TypeA & \textbf{Confirm each factor exists for each model; record realised values} & \nNoTempRuns runs
-labelled with a temperature ran at the provider default & meas. & part. / no & 3 \\
+labelled with a temperature ran at the provider default & \cite{renze2024effect,xu2015configuration} & meas./meas. &
+part. / no & 3 \\
 \textbf{L8} & \TypeA & \textbf{Set output limits in tokens, including hidden reasoning} & limits assumed
-\cptAssumed{} characters per token, the token measures \cptJwt & meas./bnd. & part. / no & 4 \\
+\cptAssumed{} characters per token, the token measures \cptJwt & \cite{chirkova2023codebpe} & meas./bnd. & part. / no
+& 4 \\
 \textbf{L9} & \TypeA & \textbf{Treat each model as its own contract; pin versions} & \nPinned of \nModels model
-identifiers pinned; served version never stored & prov. & exp. / exp. & 3 \\
+identifiers pinned; served version never stored & \cite{chen2024chatgpt} & meas./prov. & exp. / exp. & 3 \\
 \midrule
-\multicolumn{7}{@{}l}{\emph{Collect and freeze the observations (Section~\ref{sec:collect})}} \\
+\multicolumn{8}{@{}l}{\emph{Collect and freeze the observations (Section~\ref{sec:collect})}} \\
 \textbf{L10} & \TypeB & \textbf{A rerun is a new observation; fix which one counts} & \nDup runs executed twice,
-\nDupFlips pairs disagreed; the clean-up kept the other row & meas. & no / no & (18; 1) \\
-\textbf{L11} & \TypeB & \textbf{A retry is a resample: never re-roll model outcomes} & \nReRolled abstentions deleted
-and re-run; the best model would rank fourth & meas./bnd. & no / no & (1) \\
+\nDupFlips pairs disagreed; the clean-up kept the other row & \cite{arcuri2011practical} & meas./meas. & no / no &
+(18; 1) \\
+\textbf{L11} & \TypeB & \textbf{A retry is a resample: never re-roll model outcomes} & \nReRolled runs deleted and
+re-run, inferred to be abstentions; the best model would rank fourth & \cite{luo2014empirical} & meas./bnd. & no /
+no & (1) \\
 L12 & \TypeB & Budget per-token cost, credit and quota; report cost provenance & no usage recorded; cost only
-estimable, \costPoint{} (\costRange) & bnd. & part. / no & 5 \\
+estimable, \costPoint{} (\costRange) & \cite{baltes2026guidelines} & meas./bnd. & part. / no & 5 \\
 \bottomrule
 \end{tabularx}
 \end{table*}
-

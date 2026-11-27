@@ -1,4 +1,5 @@
-\textbf{Context.} When a large language model (LLM) is the subject of study, as when software engineering research
+\textbf{Context.} When a large language model (LLM) is the subject of study (the system whose behaviour is measured,
+not a simulated participant), as when software engineering research
 benchmarks LLMs or evaluates LLM-based tools, familiar experimental practice meets a subject that reads every word it is given, answers differently each
 time, may decline to answer, is reached through provider APIs that each work differently, and can change behind a
 fixed name.
@@ -8,10 +9,11 @@ what each problem does to the data, and to set them against current guidance and
 because the subject is an LLM or that an LLM makes worse, and graded the evidence for each. We coded the lessons
 against two guidance documents for LLM studies in software engineering and checked \nEligible ICSE~2024 papers for
 the corresponding practices.
-\textbf{Results.} \nLessons lessons, seven specific to LLMs, cover design, checks before scaling, and collection. The
-problems left headline rates nearly unchanged but altered rankings, the make-up of failures and whether a factor was
-manipulated at all; \nSilent of \nIncidents incidents raised no error. Guidance advises \nExplicit lessons explicitly
-and none about reruns or retries; papers document execution practices in \execPct of cases against \hygPct for
-methods hygiene.
+\textbf{Results.} \nLessons lessons, seven specific to LLMs, cover design, checks before scaling, and collection.
+Correcting the data moved the headline failure rate by under half a point but altered rankings, the make-up of
+failures and whether a factor was manipulated at all; the definition of failure moved it by \dfrCorrOnlyDelta{}
+points. \nSilent of \nIncidents incidents raised no error. Guidance advises \nExplicit lessons explicitly and none
+about duplicate runs or retried outcomes; the papers report execution practices in \execPct of item--paper cells
+against \hygPct for methods hygiene.
 \textbf{Conclusion.} The instrument around the model shapes what the experiment observes and needs checking, not
 only reporting.

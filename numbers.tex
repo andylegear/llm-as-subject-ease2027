@@ -35,6 +35,7 @@
 \defnum{\nTextToolResult}{12{,}400}    % Google runs: tool result sent as user text
 \defnum{\nNoCall}{413}                 % stored empty-object responses
 \defnum{\nUnforcedModels}{12}
+\defnum{\nForcedModels}{four}          % one provider's models, tool call forced
 
 % --- L2 (mA sec. 1.2 row 5; m3_2_semsub_types.csv) ---
 \defnum{\nSubst}{4{,}146}
@@ -59,6 +60,7 @@
 \defnum{\dfrCorrOnly}{7.28\%}          % 7.277
 \defnum{\dfrCorrOnlyDelta}{10.7}       % pp, 10.681
 \defnum{\tauCorrOnly}{0.43}            % 0.433
+\defnum{\nRelabelOther}{74}           % 259 - 185: 35 prefix cuts, 33 non-literal arguments, 6 refusals (INC-16)
 
 % --- L6 (mA sec. 6.4; m2_6_precision.csv) ---
 \defnum{\recJointForty}{0.955}
@@ -94,6 +96,11 @@
 \defnum{\abstLater}{1.99\%}
 \defnum{\dfrReRollDelta}{0.39}         % pp
 \defnum{\dfrPreserved}{1.67\%}
+\defnum{\nRerunFailedAgain}{75}       % re-run outcomes that failed anyway (m3_1_abstention_reroll_counterfactual.csv)
+\defnum{\nRestoredFailures}{189}      % 264 - 75 failures added by restoring; 189/48,000 = 0.39 pp
+\defnum{\nWithinBefore}{5{,}146}      % m3_9_reroll_within_cell.csv: same model and tier, before the last scrub
+\defnum{\nWithinAfter}{254}
+\defnum{\nWithinAbstAfter}{30}
 
 % --- L12 (mA sec. 9; INC-30) ---
 \defnum{\costPoint}{\$236}
@@ -155,5 +162,13 @@
 \defnum{\nItemsBelowKappa}{six}        % items below kappa 0.70 not refined; 4 are execution items
 \defnum{\gapBefore}{66}                % judge-only gap (pp) before hygiene wording was tightened
 \defnum{\gapAfter}{47}                 % judge-only gap (pp) after, 46.9
+% Robustness of the contrast (groundingOptionDSubExperiment/analysis/copilot/tables/p3_12_*.csv)
+\defnum{\humanExecPct}{16.0\%}        % 10 human-coded papers, adjudicated reference
+\defnum{\humanHygPct}{66.0\%}
+\defnum{\judgeExecPct}{8.7\%}         % judge only, 30 papers (hygiene 55.3%)
+\defnum{\strongExecPct}{10.0\%}       % hybrid, items with three-class kappa >= 0.70 only (Q5 vs Q2 Q4 Q9 Q13)
+\defnum{\strongHygPct}{54.2\%}
+\defnum{\kappaItemMin}{0.22}           % per-item three-class kappa range, reported items
+\defnum{\kappaItemMax}{1.00}
 \defnum{\nTempArtefactOnly}{five}      % temperature in artefact, not paper
 \defnum{\nArtefactDetail}{eight}       % papers with Angermeir artefact detail

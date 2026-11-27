@@ -7,7 +7,9 @@
 This section answers \RQ{1} and \RQ{2} and delivers \Contrib{1} and \Contrib{2}. Table~\ref{tab:lessons} lists the
 lessons by the stage of a study at which they apply, not by when we met each problem, so that a reader can turn to
 the stage they are at; Figure~\ref{fig:chain} places each lesson on the chain from design to analysed observation.
-We expand the eight lessons whose problems are most specific to LLMs or whose effects on our data were largest.
+We expand eight lessons; L4 to L6 and L12 are given in brief because their practices (outcome taxonomies, fresh
+stimuli, sample sizing and cost accounting) are familiar from other experimental settings, even where their effect
+on our data was large.
 Each gives what happened in our study, why an LLM makes it a problem, the rule we would now follow, the evidence for
 the effect with its grade, and what it means for other researchers. Grades follow Section~\ref{sec:method}:
 \emph{measured} effects were recomputed from retained data or code, \emph{bounded} effects are conditional
@@ -23,7 +25,7 @@ A multi-model study defines one task, but each provider's API needs its own adap
 tool calls, and providers differ in how a tool's result is passed back to the model and in whether the model can be
 required to call a tool. The adapters therefore implement the treatment. In our study, the adapter for one provider
 delivered the tool result as an ordinary user message rather than in the provider's function-response role
-(\nTextToolResult runs), and only one provider's models were required to call the tool. The other
+(\nTextToolResult runs), and only the \nForcedModels models of one provider were required to call the tool. The other
 \nUnforcedModels models produced all \nNoCall responses in which no tool was called. Both observations are measured
 from code and stored results; the final code does not authenticate each historical request, and the effect of the
 path difference is not isolated. Interface design is known to change agent performance~\cite{yang2024sweagent}, and
@@ -34,7 +36,7 @@ representation to the extracted, scored answer, and check every link for every p
 semantics rather than identical syntax, and report deliberate differences. \textit{What it means.} In a
 multi-provider comparison, part of what looks like a difference between models can be a difference between
 adapters; the comparison is only as fair as its least faithful adapter. An end-to-end test for each provider,
-standard practice for integration code, would have exposed both differences.
+standard practice for integration code, would likely have exposed both differences.
 
 \paragraph{L2: Treat every model-visible word, including tool schemas, as stimulus (\TypeA)}
 In a conventional experiment the treatment is what the researcher manipulates. An LLM reads everything it is given,
@@ -42,7 +44,8 @@ including tool names, parameter descriptions, wrappers and filler text, and acts
 carried a record identifier inside its encoded payload, and the tool's parameter was described as ``the record
 identifier''. Many models decoded the token and submitted that identifier instead of copying the token:
 \nSubstRid of the \nSubst responses we classed as substitutions (\pctSubstRid), with no invented identifiers among
-them (measured). Sensitivity to prompt wording and format is well documented~\cite{sclar2024quantifying,
+them (measured). The description was not varied, so this mechanism is inferred from the pattern of substitutions.
+Sensitivity to prompt wording and format is well documented~\cite{sclar2024quantifying,
 mizrahi2024state}. What our case adds is that the description of a tool's parameter, written for developers, is
 prompt text too, and here it interacted with the content of the stimulus: an interface's documentation became
 part of its behaviour. \textit{Rule.} Inventory every
@@ -67,9 +70,9 @@ the harness found nothing to parse, not what the model did.
 
 \paragraph{L4 to L6 in brief}
 L4 (\TypeB) applies a familiar practice, defining and inspecting an outcome taxonomy, to open-ended LLM responses.
-Our classifier reproduced all stored labels, yet a census relabelled \nRelabel rows and found that \pctAbstMis of
-abstentions (\nAbstMis of \nAbst) belonged to other categories: \nMisTrunc were truncated tokens, \nMisSubst
-substitutions and \nMisRefusal refusals. The headline failure rate moved by only
+Our classifier reproduced all stored labels, yet a census relabelled \nRelabel rows. Of these, \nAbstMis were
+abstentions that belonged to other categories (\pctAbstMis of \nAbst abstentions): \nMisTrunc were truncated tokens, \nMisSubst
+substitutions and \nMisRefusal refusals; the other \nRelabelOther were mostly prefix cuts and non-literal arguments. The headline failure rate moved by only
 \dfrStrictDelta{} points; but counting only corrupted tokens as defects, rather than every failure to relay the
 token, lowered it by \dfrCorrOnlyDelta{} points and turned the worst model into the best (Kendall's
 $\tau_b=\tauCorrOnly$; measured). Deciding what counts as a failure is the test-oracle problem~\cite{barr2015oracle},
@@ -80,7 +83,7 @@ This reduces exact-instance contamination~\cite{sainz2023nlp,jain2025livecodeben
 formats. L6 (\TypeB): because a model can answer the same request differently, each cell (one model at one
 combination of token length, context depth and temperature) is run many times, and the number of runs decides which
 claims the data can support. We ran 100 per cell without asking how many each claim needed. To find out
-afterwards, we drew smaller samples from every cell and recorded how often the conclusion drawn from them matched
+afterwards, we drew smaller samples from every cell, with replacement and 200 times per size, and recorded how often the conclusion drawn from them matched
 the one drawn from all the data (Figure~\ref{fig:sizing}). The headline conclusions held jointly in
 \recJointForty{} of resamples at 40 runs per cell; which model was best held in only \recBestHundred{} even at
 100, because the two best models are nearly tied. Different claims need different numbers of runs, and replication
@@ -96,7 +99,7 @@ hold: providers accept different parameters for different models, and some reaso
 temperature at all. Our design crossed two temperatures with all \nModels models. When early requests to two
 reasoning models failed, the fix was to stop sending the parameter to them, while the design, the run labels and
 the analysis kept both temperatures. As a result, \nNoTempRuns runs labelled 0.0 or 0.7 ran at the provider's
-default (measured from code). Pooling them diluted the estimated temperature effect from \tempEffectSupported{}
+default (measured from code). Pooling them, though their two labels marked no real difference, diluted the estimated temperature effect from \tempEffectSupported{}
 points across the 14 models that accept the parameter to \tempEffectPooled{} points across all \nModels, an
 understatement of \tempDilution{} (measured). A loud error had been replaced by a silent mislabel. Configuration
 errors are a leading cause of failures in software systems~\cite{xu2015configuration}; this one raised none.
@@ -113,7 +116,8 @@ Output limits are counted in tokens of each model's own tokenizer, and reasoning
 same budget before they produce visible output. Our limits assumed \cptAssumed{} characters per token, a rule of
 thumb for English prose. The tokens we asked models to relay measure \cptJwt{} characters per token with OpenAI's
 offline tokenizers, against \cptProse{} for English prose, so the limits underestimated the need by a factor of
-\cptError{} (measured). High-entropy
+\cptError{} (measured for OpenAI's tokenizers; other providers' tokenizers are not available offline, so for them
+the factor is bounded). High-entropy
 strings and code tokenize differently from prose~\cite{chirkova2023codebpe}. Truncations followed in the longest
 inputs, and one reasoning model returned \nEmptyReasoning empty objects with latencies consistent with an
 exhausted budget; because stop reasons were not stored, this attribution remains bounded. \textit{Rule.} Set limits
@@ -154,9 +158,12 @@ Retrying a failed call is good engineering. With a stochastic model, retrying un
 selects outcomes, much as rerunning a flaky test until it passes hides the flakiness~\cite{luo2014empirical}. A
 repair script written during the pilot to re-queue failed runs also deleted every tool-call abstention, and it
 stayed in use during the main study. None of the first \nPreFix tool-arm results is an abstention, against
-\abstLater{} of later results, and \nReRolled runs show the pattern of deletion and rerun (measured). That the
+\abstLater{} of later results, and \nReRolled runs show the pattern of deletion and rerun (measured). The contrast
+is not an artefact of which models ran first: within the same model and token length, \nWithinAbstAfter of
+\nWithinAfter results recorded after the last scrub are abstentions, against none of \nWithinBefore before it (measured). That the
 deleted outcomes were abstentions is inferred from the script's criterion and timing. Had their first outcomes been
-kept, the overall failure rate would rise by \dfrReRollDelta{} points, and the best-ranked model would move from
+kept, the overall failure rate would rise by \dfrReRollDelta{} points (\nRerunFailedAgain of the reruns failed anyway,
+so restoring the deletions adds \nRestoredFailures failures), and the best-ranked model would move from
 \dfrKept{} to \dfrPreserved{} and fall to fourth place (bounded). \textit{Rule.} Retry transport errors such as
 timeouts and server errors, never model outcomes; keep every attempt with its outcome; mark replacements; and give
 every repair script an explicit scope and a log. \textit{What it means.} The line between a transport failure and a
@@ -177,7 +184,7 @@ answer (L3); its output is counted in tokens, some of them hidden (L8); and it m
 (L5). Five familiar practices break in specific ways (L4, L6, L10, L11, L12), most of them because the subject is
 stochastic, so that reruns, retries and repairs become sampling decisions.
 
-\textbf{\RQ{2}.} The headline failure rate was robust: correcting the labels moved it by \dfrStrictDelta{} points
+\textbf{\RQ{2}.} The headline failure rate was robust to correcting the data: correcting the labels moved it by \dfrStrictDelta{} points
 and restoring re-rolled outcomes by \dfrReRollDelta{} (Table~\ref{tab:scenarios}). What the problems changed were
 the composition of failures (L2, L3, L4), which model ranked first (L10, L11), which changed in all four scenarios
 that touch those lessons, and whether a factor was manipulated at all (L7). The largest
