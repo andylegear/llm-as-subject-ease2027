@@ -4,15 +4,13 @@
 \section{Background and Related Work}\label{sec:related}
 
 \paragraph{Guidance for studies that involve LLMs}
-Baltes et al.~\cite{baltes2026guidelines} give the most comprehensive guidance for software engineering: a taxonomy
-of seven study types and eight guidelines, each split into what researchers must and should report, developed by 22
-researchers and maintained online. Sallou et al.~\cite{sallou2024breaking} set out threats that LLMs pose to
+Baltes et al.~\cite{baltes2026guidelines} give the most comprehensive guidance for software engineering: seven study
+types and eight guidelines, each split into what researchers must and should report. Sallou et al.~\cite{sallou2024breaking} set out threats that LLMs pose to
 validity and reproducibility, among them data leakage, closed models and output variability, and recommend
 mitigations such as new data samples and repeated runs. Korn et al.~\cite{korn2026reporting} examined 286 papers
-from ICSE, FSE and ASE and derived a guideline for reporting prompts. Neighbouring fields have comparable
-instruments: TRIPOD-LLM~\cite{gallifant2025tripod} extends a clinical reporting standard to LLM studies, including
-inference settings such as temperature and maximum token length, and REFORMS~\cite{kapoor2024reforms} covers
-machine-learning-based science generally. These documents are organised around what a study should report. Our
+from ICSE, FSE and ASE and derived a guideline for reporting prompts. Neighbouring fields have
+TRIPOD-LLM~\cite{gallifant2025tripod} for clinical LLM studies and REFORMS~\cite{kapoor2024reforms} for
+machine-learning-based science. These documents are organised around what a study should report. Our
 lessons are organised around what an experimenter should check while the study runs, and RQ3 asks how far the
 two overlap for the two documents that address LLM studies in software engineering as a whole; Korn et al.'s
 guideline concerns prompt reporting only.
@@ -21,11 +19,9 @@ guideline concerns prompt reporting only.
 Much of what our lessons address is documented as a phenomenon. Angermeir et al.\ could fully reproduce none of
 the studies they were able to execute~\cite{angermeir2026reflections}. Hosted models are not deterministic at
 temperature zero~\cite{atil2025nondeterminism,ouyang2025empirical}, and their behaviour drifts behind fixed
-names~\cite{chen2024chatgpt}, sometimes without any public disclosure or version
-change~\cite{abraham2026silent}. Small changes to model-visible text change measured
+names~\cite{chen2024chatgpt,abraham2026silent}. Small changes to model-visible text change measured
 performance~\cite{sclar2024quantifying,mizrahi2024state}, and editing only a tool's description changes how often an
-agent calls it~\cite{faghih2025tool}, although not every prompt variation matters for every
-outcome~\cite{dellaporta2025do}. The interface through which a model acts shapes what it
+agent calls it~\cite{faghih2025tool}, though not every variation matters~\cite{dellaporta2025do}. The interface through which a model acts shapes what it
 achieves~\cite{yang2024sweagent,patil2025berkeley}. Contamination inflates benchmark
 results~\cite{sainz2023nlp,riddell2024quantifying}, which fresh or time-sliced stimuli are meant to
 prevent~\cite{jain2025livecodebench}, and refusal and abstention are measurable behaviours with their own
