@@ -18,7 +18,7 @@ answers before scaling, and a description in the paper of how it delivers and re
 
 \paragraph{The failures that destroy evidence also hide it}
 \nSilent of our \nIncidents incidents raised no error, and \nSilentAudit of them were found only by the audit,
-\lagSilentAudit{} after they happened (Figure~\ref{fig:incidents}). Every incident in design, instrumentation,
+\lagSilentAudit{} after they happened (Table~\ref{tab:incidents}). Every incident in design, instrumentation,
 analysis and reporting was silent; only during execution, where APIs and processes fail visibly, were loud
 incidents common. Loud failures were fixed quickly, but the fix could itself be silent: when
 requests that set a temperature failed for two models, the parameter was dropped and the labels kept (L7). The silent problems are also
@@ -29,7 +29,7 @@ of this kind can only be shown if the study recorded more than it planned to ana
 requested and served model identifiers, usage and every attempt cost little to store at collection time and cannot
 be recovered afterwards.
 
-\input{figures/incidents}
+\input{tables/incidents}
 
 \paragraph{Reporting a setting is not checking it}
 The guidance covers six lessons only in part, and in each case it asks researchers to report something the lesson
