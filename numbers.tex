@@ -1,0 +1,118 @@
+% Every number reported in the prose. Sources are relative to easePaper/.
+% mA = mainAnalysis/COMBINED_ANALYSIS.md ; gA = groundingOptionDSubExperiment/analysis/COMBINED_ANALYSIS.md
+% p310 = groundingOptionDSubExperiment/analysis/copilot/tables/p3_10_lesson_guidance.csv
+
+% \xspace keeps the space after a number macro used mid-sentence.
+\newcommand{\defnum}[2]{\newcommand{#1}{#2\xspace}}
+
+% --- Source study (mA sec. 1; companion design) ---
+\defnum{\nModels}{16}
+\defnum{\nRunsAll}{52{,}000}
+\defnum{\nRunsTool}{48{,}000}          % controlled tool-call (L2) runs
+\defnum{\nRunsText}{2{,}400}           % plain-text (L1) runs
+\defnum{\nRunsEco}{1{,}600}            % production-vocabulary arm
+\defnum{\nFieldNotes}{30}              % lessons recorded in working notes
+\defnum{\nLessons}{12}
+\defnum{\dfrMain}{17.96\%}             % 8,620/48,000; mA sec. 6.1 baseline 17.958
+
+% --- Incidents (mA sec. 5.2-5.3; mainAnalysis/copilot/INCIDENT_LEDGER.csv) ---
+\defnum{\nIncidents}{37}
+\defnum{\nSilent}{27}
+\defnum{\nLoud}{7}
+\defnum{\nMixed}{3}
+\defnum{\nSilentAudit}{20}             % silent, first documented by the audit
+\defnum{\lagSilentAudit}{117--145 days}
+
+% --- L1 (mA INC-13, INC-14) ---
+\defnum{\nTextToolResult}{12{,}400}    % Google runs: tool result sent as user text
+\defnum{\nNoCall}{413}                 % stored empty-object responses
+\defnum{\nUnforcedModels}{12}
+
+% --- L2 (mA sec. 1.2 row 5; m3_2_semsub_types.csv) ---
+\defnum{\nSubst}{4{,}146}
+\defnum{\nSubstRid}{4{,}035}
+\defnum{\pctSubstRid}{97.3\%}
+\defnum{\nPaddedRuns}{32{,}000}
+
+% --- L3 (mA sec. 7.2 refusal rows) ---
+\defnum{\nRefusalCensus}{29}
+\defnum{\nRefusalLabel}{19}
+\defnum{\refusalBoundTool}{0.67\%}     % 320/48,000
+\defnum{\nRefusalBoundTool}{320}
+\defnum{\refusalBoundEco}{5.8\%}       % 93/1,600
+
+% --- L4 (mA sec. 6.1 S1a, S10; sec. 7.2) ---
+\defnum{\nRelabel}{259}
+\defnum{\nFlips}{33}
+\defnum{\dfrStrictDelta}{0.06}         % pp, tau_b = 1.0
+\defnum{\nAbstMis}{185}
+\defnum{\nAbst}{678}
+\defnum{\pctAbstMis}{27.3\%}
+\defnum{\dfrCorrOnly}{7.28\%}          % 7.277
+\defnum{\dfrCorrOnlyDelta}{10.7}       % pp, 10.681
+\defnum{\tauCorrOnly}{0.43}            % 0.433
+
+% --- L6 (mA sec. 6.4; m2_6_precision.csv) ---
+\defnum{\recJointForty}{0.955}
+\defnum{\recJointSixty}{0.98}
+\defnum{\recBestHundred}{0.825}
+
+% --- L7 (mA sec. 3.1 temperature row; S-T pooling; INC-20, INC-26) ---
+\defnum{\nNoTempRuns}{6{,}000}
+\defnum{\tempEffectSupported}{1.64}    % pp, 14 supporting models
+\defnum{\tempEffectPooled}{1.33}       % pp, all 16 models
+\defnum{\tempDilution}{19\%}
+
+% --- L8 (mA sec. 7.1; m2_4_chars_per_token_jwt.csv; INC-15, INC-18) ---
+\defnum{\cptAssumed}{3.5}
+\defnum{\cptJwt}{1.35--1.50}
+\defnum{\cptError}{2.3--2.6}
+\defnum{\nEmptyReasoning}{203}
+
+% --- L9 (mA sec. 3.1; Q5 dogfood row) ---
+\defnum{\nPinned}{1}
+
+% --- L10 (mA sec. 1.2 row 4; S3a) ---
+\defnum{\nDup}{2{,}924}
+\defnum{\nDupFlips}{39}
+\defnum{\dupGap}{2.4}                  % minutes between paired executions
+\defnum{\dupCleanupLag}{27}            % days until the clean-up
+\defnum{\dfrKept}{0.50\%}
+\defnum{\dfrRule}{0.87\%}
+
+% --- L11 (mA sec. 1.2 row 1; S9) ---
+\defnum{\nPreFix}{29{,}746}
+\defnum{\nReRolled}{264}
+\defnum{\abstLater}{1.99\%}
+\defnum{\dfrReRollDelta}{0.39}         % pp
+\defnum{\dfrPreserved}{1.67\%}
+
+% --- L12 (mA sec. 9; INC-30) ---
+\defnum{\costPoint}{\$236}
+\defnum{\costRange}{\$185--405}
+\defnum{\hoursThrottled}{13.6}
+\defnum{\hoursPredicted}{5.1}
+
+% --- RQ3 (p310) ---
+\defnum{\nExplicit}{4}
+\defnum{\nPartial}{6}
+\defnum{\nNeither}{2}
+
+% --- RQ4 (gA sec. 3.2, 4.1-4.3; data/eligibility.csv) ---
+\defnum{\nCorpusRows}{109}
+\defnum{\nMainTrack}{48}
+\defnum{\nWithExperiment}{41}
+\defnum{\nEligible}{30}
+\defnum{\nBenchmark}{14}
+\defnum{\nToolPapers}{16}
+\defnum{\nCalib}{10}
+\defnum{\kappaJudge}{0.70}
+\defnum{\nChecklist}{13}
+\defnum{\execYes}{14}
+\defnum{\execCells}{150}
+\defnum{\execPct}{9.3\%}
+\defnum{\hygYes}{100}
+\defnum{\hygCells}{180}
+\defnum{\hygPct}{55.6\%}
+\defnum{\nDirectItem}{7}
+\defnum{\nRare}{5}

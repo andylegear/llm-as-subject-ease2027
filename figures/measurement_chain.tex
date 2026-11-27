@@ -1,0 +1,35 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, text width=1.22cm, minimum height=0.85cm, align=center,
+    font=\scriptsize, inner sep=2pt},
+  les/.style={font=\scriptsize\bfseries},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick},
+  node distance=0.27cm]
+\node[box] (d) {Design and stimuli};
+\node[box, right=of d] (t) {Model-visible text};
+\node[box, right=of t] (a) {Provider adapter};
+\node[box, right=of a] (p) {Provider API};
+\node[box, right=of p, fill=black!8] (m) {Model};
+\node[box, below=0.8cm of m] (r) {Response};
+\node[box, left=of r] (s) {Extraction and scoring};
+\node[box, left=of s] (st) {Stored record};
+\node[box, left=of st] (rp) {Repairs and retries};
+\node[box, left=of rp] (an) {Analysis snapshot};
+\foreach \x/\y in {d/t, t/a, a/p, p/m, m/r, r/s, s/st, st/rp, rp/an} \draw[arr] (\x) -- (\y);
+\node[les, above=1pt of d] {L5 L6};
+\node[les, above=1pt of t] {L2};
+\node[les, above=1pt of a] {L1};
+\node[les, above=1pt of p] {L7 L9 L12};
+\node[les, above=1pt of m] {L8};
+\node[les, below=1pt of r] {L3};
+\node[les, below=1pt of s] {L4};
+\node[les, below=1pt of st] {L10};
+\node[les, below=1pt of rp] {L11};
+\node[les, below=1pt of an] {L10};
+\end{tikzpicture}
+\caption{The measurement chain from a design decision to an analysed observation, with the lessons placed at the
+link where each problem arises. Only the shaded box is the subject of study; every other link is part of the
+instrument and can change what is observed.}
+\label{fig:chain}
+\end{figure}

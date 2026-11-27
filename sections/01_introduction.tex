@@ -1,0 +1,73 @@
+% Section 1: Introduction. DRAFT (plan step 6 revises the opening paragraphs).
+
+\section{Introduction}\label{sec:intro}
+
+Software engineering research increasingly measures the behaviour of large language models (LLMs): how well they
+repair code, call tools, summarise or classify, and how that behaviour changes with prompts, parameters and inputs.
+Guidance for such studies now exists. Baltes et al.~\cite{baltes2026guidelines} give eight guidelines for designing
+and reporting studies that involve LLMs, and Sallou et al.~\cite{sallou2024breaking} set out the threats LLMs pose
+to the validity and reproducibility of software engineering research. Reproducing published results remains hard:
+Angermeir et al.\ attempted to reproduce the 18 studies in their corpus that used OpenAI models and provided
+artefacts; only five were complete enough to execute, and none of the five could be fully
+reproduced~\cite{angermeir2026reflections}.
+
+Running such an experiment ourselves taught us that a completed run is not necessarily a trustworthy observation.
+Between the researcher's design and the analysed number lie the text the model reads, an adapter for each
+provider's API, parameters and output limits that some models accept and others ignore, a harness that stores what
+it can parse, and the scripts that repair what went wrong. In a conventional experiment most of this is fixed code.
+With an LLM, each link can change what is observed, and often silently: \nSilent of the \nIncidents incidents we
+reconstructed in our own study raised no error at the time. This paper turns that experience into lessons for
+other researchers.
+
+\paragraph{Terminology}
+We call the model the \emph{subject of study}: the system whose behaviour the experiment measures, in the sense of
+``system under study''. This is \emph{not} the study type that Baltes et al.\ call \emph{LLMs as Subjects}, in which
+``LLMs serve as virtual subjects, generating responses or behaviors that an empirical study would otherwise collect
+from human participants''~\cite[Section~4.1.4]{baltes2026guidelines}. In their taxonomy our study is a
+\emph{Benchmarking LLMs} study, one that measures ``LLM performance on standardized SE tasks against reference outputs
+and shared metrics''~\cite[Section~4.2.3]{baltes2026guidelines}, and the lessons extend to evaluations of
+\emph{LLM-based tools}, where the measured behaviour is the model's as delivered through a tool. Baltes et al.\ treat
+study type and research method separately; our study was a controlled experiment of the benchmarking type.
+Table~\ref{tab:terms} sets the four relevant study types side by side. The distinction matters for what a reader
+should expect: a study of simulated participants must show that the model's answers resemble human ones, whereas a
+study with the model as the subject of study must show that the intended stimulus reached the model and that its
+answer was recorded as given. The lessons concern the second obligation.
+
+\input{tables/terms}
+
+\paragraph{Research statement and questions}
+We advance the following statement:
+
+\begin{quote}\itshape
+When an LLM is the subject of study, the text, adapters, parameters, limits and repair scripts around the model
+are part of the instrument. Each can change what an experiment observes, and current guidance and reporting
+practice rarely ask researchers to check them.
+\end{quote}
+
+\noindent We investigate it through four research questions. The first two draw on our own study; the last two
+set the lessons against the literature.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \RQ{1}: Which problems arise or worsen when the subject of study is an LLM?
+\item \RQ{2}: How much did each problem distort the data and conclusions of a \nRunsAll-run experiment?
+\item \RQ{3}: Does the guidance for LLM studies in software engineering advise the remedies?
+\item \RQ{4}: How often do published studies document them?
+\end{itemize}
+
+\paragraph{Contributions}
+In answering them, the paper makes four contributions:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \Contrib{1} \nLessons typed lessons for experiments with an LLM as the subject of study, ordered by the
+stage of a study at which they apply (\RQ{1}, Section~\ref{sec:lessons}).
+\item \Contrib{2} Graded evidence of how each problem distorted the data and conclusions of a real study (\RQ{2},
+Section~\ref{sec:lessons}).
+\item \Contrib{3} A mapping of the lessons to existing guidance (\RQ{3}, Section~\ref{sec:guidance}).
+\item \Contrib{4} A sample-based estimate of how often the corresponding practices are documented in published
+studies (\RQ{4}, Section~\ref{sec:guidance}).
+\end{itemize}
+
+\noindent Section~\ref{sec:related} positions the work. Section~\ref{sec:method} describes the source study and how
+the lessons, guidance codes and documentation counts were derived. Section~\ref{sec:lessons} presents the lessons,
+Section~\ref{sec:guidance} the guidance and documentation results, and Section~\ref{sec:discussion} what they mean
+for researchers. Sections~\ref{sec:threats} and~\ref{sec:conclusion} discuss threats to validity and conclude.
