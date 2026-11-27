@@ -1,0 +1,1243 @@
+{
+  "summary": {
+    "total": 40,
+    "clean": 29,
+    "issues": 14
+  },
+  "references": [
+    {
+      "key": "baltes2026guidelines",
+      "title": "Guidelines for Empirical Studies in Software Engineering involving Large Language Models",
+      "doi": "10.1007/s10664-026-10922-3",
+      "year": "2027",
+      "authors": [
+        "Sebastian Baltes",
+        "Florian Angermeir",
+        "Chetan Arora",
+        "Marvin Mu\\~noz Bar\\'on",
+        "Chunyang Chen",
+        "Lukas B\\\"ohme",
+        "Fabio Calefato",
+        "Neil Ernst",
+        "Davide Falessi",
+        "Brian Fitzgerald",
+        "Davide Fucci",
+        "Junda He",
+        "Christoph Treude",
+        "Marcos Kalinowski",
+        "Stefano Lambiase",
+        "Daniel Russo",
+        "Mircea Lungu",
+        "Cristina Martinez Montes",
+        "Lutz Prechelt",
+        "Paul Ralph",
+        "Rijnard van Tonder",
+        "Stefan Wagner"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "AUTHOR_LIST_MISMATCH",
+          "message": "Author list differs: missing: b\u00f6hme, mu\u00f1oz bar\u00f3n, martinez\u00a0montes; extra: bar\\'on, b\\\"ohme, montes",
+          "detail": "Cited: ['Sebastian Baltes', 'Florian Angermeir', 'Chetan Arora', \"Marvin Mu\\\\~noz Bar\\\\'on\", 'Chunyang Chen', 'Lukas B\\\\\"ohme', 'Fabio Calefato', 'Neil Ernst', 'Davide Falessi', 'Brian Fitzgerald', 'Davide Fucci', 'Junda He', 'Christoph Treude', 'Marcos Kalinowski', 'Stefano Lambiase', 'Daniel Russo', 'Mircea Lungu', 'Cristina Martinez Montes', 'Lutz Prechelt', 'Paul Ralph', 'Rijnard van Tonder', 'Stefan Wagner']\nCrossRef: ['Baltes, Sebastian', 'Angermeir, Florian', 'Arora, Chetan', 'Mu\u00f1oz Bar\u00f3n, Marvin', 'Chen, Chunyang', 'B\u00f6hme, Lukas', 'Calefato, Fabio', 'Ernst, Neil', 'Falessi, Davide', 'Fitzgerald, Brian', 'Fucci, Davide', 'He, Junda', 'Treude, Christoph', 'Kalinowski, Marcos', 'Lambiase, Stefano', 'Russo, Daniel', 'Lungu, Mircea', 'Martinez\\xa0Montes, Cristina', 'Prechelt, Lutz', 'Ralph, Paul', 'van\\xa0Tonder, Rijnard', 'Wagner, Stefan']"
+        }
+      ],
+      "crossref": {
+        "title": "Guidelines for empirical studies in software\u00a0engineering involving large\u00a0language\u00a0models",
+        "authors": [
+          "Baltes, Sebastian",
+          "Angermeir, Florian",
+          "Arora, Chetan",
+          "Mu\u00f1oz Bar\u00f3n, Marvin",
+          "Chen, Chunyang",
+          "B\u00f6hme, Lukas",
+          "Calefato, Fabio",
+          "Ernst, Neil",
+          "Falessi, Davide",
+          "Fitzgerald, Brian",
+          "Fucci, Davide",
+          "He, Junda",
+          "Treude, Christoph",
+          "Kalinowski, Marcos",
+          "Lambiase, Stefano",
+          "Russo, Daniel",
+          "Lungu, Mircea",
+          "Martinez\u00a0Montes, Cristina",
+          "Prechelt, Lutz",
+          "Ralph, Paul",
+          "van\u00a0Tonder, Rijnard",
+          "Wagner, Stefan"
+        ],
+        "year": "2027",
+        "doi": "10.1007/s10664-026-10922-3"
+      }
+    },
+    {
+      "key": "sallou2024breaking",
+      "title": "Breaking the Silence: the Threats of Using LLMs in Software Engineering",
+      "doi": "10.1145/3639476.3639764",
+      "year": "2024",
+      "authors": [
+        "June Sallou",
+        "Thomas Durieux",
+        "Annibale Panichella"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Breaking the Silence: the Threats of Using LLMs in Software Engineering",
+        "authors": [
+          "Sallou, June",
+          "Durieux, Thomas",
+          "Panichella, Annibale"
+        ],
+        "year": "2024",
+        "doi": "10.1145/3639476.3639764"
+      }
+    },
+    {
+      "key": "angermeir2026reflections",
+      "title": "Reflections on the Reproducibility of Commercial LLM Performance in Empirical Software Engineering Studies",
+      "doi": "10.1145/3744916.3773207",
+      "year": "2026",
+      "authors": [
+        "Florian Angermeir",
+        "Maximilian Amougou",
+        "Mark Kreitz",
+        "Andreas Bauer",
+        "Matthias Linhuber",
+        "Davide Fucci",
+        "Moy\\'on Constante, Fabiola",
+        "Daniel Mendez",
+        "Tony Gorschek"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "AUTHOR_LIST_MISMATCH",
+          "message": "Author list differs: missing: tony, moyon; extra: gorschek, moy\\'on constante",
+          "detail": "Cited: ['Florian Angermeir', 'Maximilian Amougou', 'Mark Kreitz', 'Andreas Bauer', 'Matthias Linhuber', 'Davide Fucci', \"Moy\\\\'on Constante, Fabiola\", 'Daniel Mendez', 'Tony Gorschek']\nCrossRef: ['Angermeir, Florian', 'Amougou, Maximilian', 'Kreitz, Mark', 'Bauer, Andreas', 'Linhuber, Matthias', 'Fucci, Davide', 'Moyon, Fabiola', 'Mendez, Daniel', 'Tony, Gorschek']"
+        }
+      ],
+      "crossref": {
+        "title": "Reflections on the Reproducibility of Commercial LLM Performance in Empirical Software Engineering Studies",
+        "authors": [
+          "Angermeir, Florian",
+          "Amougou, Maximilian",
+          "Kreitz, Mark",
+          "Bauer, Andreas",
+          "Linhuber, Matthias",
+          "Fucci, Davide",
+          "Moyon, Fabiola",
+          "Mendez, Daniel",
+          "Tony, Gorschek"
+        ],
+        "year": "2026",
+        "doi": "10.1145/3744916.3773207"
+      }
+    },
+    {
+      "key": "carver2003issues",
+      "title": "Issues in Using Students in Empirical Studies in Software Engineering Education",
+      "doi": "10.1109/METRIC.2003.1232471",
+      "year": "2003",
+      "authors": [
+        "Jeffrey Carver",
+        "Letizia Jaccheri",
+        "Sandro Morasca",
+        "Forrest Shull"
+      ],
+      "issues": [
+        {
+          "severity": "MEDIUM",
+          "code": "YEAR_OFF_BY_ONE",
+          "message": "Year off by one: cited 2003, CrossRef has 2004 (online-first vs print?)",
+          "detail": ""
+        },
+        {
+          "severity": "MEDIUM",
+          "code": "JOURNAL_MISMATCH",
+          "message": "Journal name differs (similarity 44%)",
+          "detail": "Cited: \"Proceedings of the Ninth International Software Metrics Symposium (METRICS)\"\nCrossRef: \"Proceedings. 5th International Workshop on Enterprise Networking and Computing in Healthcare Industry (IEEE Cat. No.03EX717)\""
+        }
+      ],
+      "crossref": {
+        "title": "Issues in using students in empirical studies in software engineering education",
+        "authors": [
+          "Carver, J.",
+          "Jaccheri, L.",
+          "Morasca, S.",
+          "Shull, F."
+        ],
+        "year": "2004",
+        "doi": "10.1109/metric.2003.1232471"
+      }
+    },
+    {
+      "key": "anonymous2027companion",
+      "title": "[Companion study; title withheld for double-anonymous review]",
+      "doi": "",
+      "year": "2027",
+      "authors": [
+        "Anonymous"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "TITLE_NOT_FOUND",
+          "message": "No matching publication found in CrossRef for title",
+          "detail": "Best match (48%): \"Withheld identity in\n                    <i>La Chute</i>\""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "angermeir2025data",
+      "title": "Online Material: Reflections on the Reproducibility of Commercial LLM Performance in Empirical Software Engineering Studies",
+      "doi": "10.5281/zenodo.17590506",
+      "year": "2025",
+      "authors": [
+        "Florian Angermeir",
+        "Maximilian Amougou",
+        "Mark Kreitz",
+        "Andreas Bauer",
+        "Matthias Linhuber",
+        "Davide Fucci",
+        "Moy\\'on Constante, Fabiola Paulina",
+        "Daniel Mendez",
+        "Tony Gorschek"
+      ],
+      "issues": [
+        {
+          "severity": "CRITICAL",
+          "code": "DOI_NOT_FOUND",
+          "message": "DOI does not exist: 10.5281/zenodo.17590506",
+          "detail": ""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "pan2024lost",
+      "title": "Lost in Translation: A Study of Bugs Introduced by Large Language Models while Translating Code",
+      "doi": "10.1145/3597503.3639226",
+      "year": "2024",
+      "authors": [
+        "Rangeet Pan",
+        "Ali Reza Ibrahimzada",
+        "Rahul Krishna",
+        "Divya Sankar",
+        "Lambert Pouguem Wassi",
+        "Michele Merler",
+        "Boris Sobolev",
+        "Raju Pavuluri",
+        "Saurabh Sinha",
+        "Reyhaneh Jabbarvand"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Lost in Translation: A Study of Bugs Introduced by Large Language Models while Translating Code",
+        "authors": [
+          "Pan, Rangeet",
+          "Ibrahimzada, Ali Reza",
+          "Krishna, Rahul",
+          "Sankar, Divya",
+          "Wassi, Lambert Pouguem",
+          "Merler, Michele",
+          "Sobolev, Boris",
+          "Pavuluri, Raju",
+          "Sinha, Saurabh",
+          "Jabbarvand, Reyhaneh"
+        ],
+        "year": "2024",
+        "doi": "10.1145/3597503.3639226"
+      }
+    },
+    {
+      "key": "jiang2024xpert",
+      "title": "Xpert: Empowering Incident Management with Query Recommendations via Large Language Models",
+      "doi": "10.1145/3597503.3639081",
+      "year": "2024",
+      "authors": [
+        "Yuxuan Jiang",
+        "Chaoyun Zhang",
+        "Shilin He",
+        "Zhihao Yang",
+        "Minghua Ma",
+        "Si Qin",
+        "Yu Kang",
+        "Yingnong Dang",
+        "Saravan Rajmohan",
+        "Qingwei Lin",
+        "Dongmei Zhang"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Xpert: Empowering Incident Management with Query Recommendations via Large Language Models",
+        "authors": [
+          "Jiang, Yuxuan",
+          "Zhang, Chaoyun",
+          "He, Shilin",
+          "Yang, Zhihao",
+          "Ma, Minghua",
+          "Qin, Si",
+          "Kang, Yu",
+          "Dang, Yingnong",
+          "Rajmohan, Saravan",
+          "Lin, Qingwei",
+          "Zhang, Dongmei"
+        ],
+        "year": "2024",
+        "doi": "10.1145/3597503.3639081"
+      }
+    },
+    {
+      "key": "huang2024crashtranslator",
+      "title": "CrashTranslator: Automatically Reproducing Mobile Application Crashes Directly from Stack Trace",
+      "doi": "10.1145/3597503.3623298",
+      "year": "2024",
+      "authors": [
+        "Yuchao Huang",
+        "Junjie Wang",
+        "Zhe Liu",
+        "Yawen Wang",
+        "Song Wang",
+        "Chunyang Chen",
+        "Yuanzhe Hu",
+        "Qing Wang"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "CrashTranslator: Automatically Reproducing Mobile Application Crashes Directly from Stack Trace",
+        "authors": [
+          "Huang, Yuchao",
+          "Wang, Junjie",
+          "Liu, Zhe",
+          "Wang, Yawen",
+          "Wang, Song",
+          "Chen, Chunyang",
+          "Hu, Yuanzhe",
+          "Wang, Qing"
+        ],
+        "year": "2024",
+        "doi": "10.1145/3597503.3623298"
+      }
+    },
+    {
+      "key": "yang2024sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "doi": "10.52202/079017-1601",
+      "year": "2024",
+      "authors": [
+        "Yang, John",
+        "Jimenez, Carlos",
+        "Wettig, Alexander",
+        "Lieret, Kilian",
+        "Yao, Shunyu",
+        "Narasimhan, Karthik",
+        "Press, Ofir"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "authors": [
+          "Yang, John",
+          "Jimenez, Carlos",
+          "Wettig, Alexander",
+          "Lieret, Kilian",
+          "Yao, Shunyu",
+          "Narasimhan, Karthik",
+          "Press, Ofir"
+        ],
+        "year": "2024",
+        "doi": "10.52202/079017-1601"
+      }
+    },
+    {
+      "key": "patil2025berkeley",
+      "title": "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models",
+      "doi": "",
+      "year": "2025",
+      "authors": [
+        "Patil, Shishir G",
+        "Mao, Huanzhi",
+        "Yan, Fanjia",
+        "Ji, Charlie Cheng-Jie",
+        "Suresh, Vishnu",
+        "Stoica, Ion",
+        "Gonzalez, Joseph E."
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "TITLE_NOT_FOUND",
+          "message": "No matching publication found in CrossRef for title",
+          "detail": "Best match (38%): \"Tool Use (Function Calling)\""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "sclar2024quantifying",
+      "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting",
+      "doi": "",
+      "year": "2024",
+      "authors": [
+        "Sclar, Melanie",
+        "Choi, Yejin",
+        "Tsvetkov, Yulia",
+        "Suhr, Alane"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "TITLE_NOT_FOUND",
+          "message": "No matching publication found in CrossRef for title",
+          "detail": "Best match (54%): \"The Journal of Prompt-Engineered Philosophy Or: How I Started to Track AI Assistance and Stopped Worrying About Slop\""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "mizrahi2024state",
+      "title": "State of What Art? A Call for Multi-Prompt LLM Evaluation",
+      "doi": "10.1162/tacl_a_00681",
+      "year": "2024",
+      "authors": [
+        "Mizrahi, Moran",
+        "Kaplan, Guy",
+        "Malkin, Dan",
+        "Dror, Rotem",
+        "Shahaf, Dafna",
+        "Stanovsky, Gabriel"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "State of What Art? A Call for Multi-Prompt LLM Evaluation",
+        "authors": [
+          "Mizrahi, Moran",
+          "Kaplan, Guy",
+          "Malkin, Dan",
+          "Dror, Rotem",
+          "Shahaf, Dafna",
+          "Stanovsky, Gabriel"
+        ],
+        "year": "2024",
+        "doi": "10.1162/tacl_a_00681"
+      }
+    },
+    {
+      "key": "rottger2024xstest",
+      "title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+      "doi": "10.18653/v1/2024.naacl-long.301",
+      "year": "2024",
+      "authors": [
+        "R\u00f6ttger, Paul",
+        "Kirk, Hannah",
+        "Vidgen, Bertie",
+        "Attanasio, Giuseppe",
+        "Bianchi, Federico",
+        "Hovy, Dirk"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+        "authors": [
+          "R\u00f6ttger, Paul",
+          "Kirk, Hannah",
+          "Vidgen, Bertie",
+          "Attanasio, Giuseppe",
+          "Bianchi, Federico",
+          "Hovy, Dirk"
+        ],
+        "year": "2024",
+        "doi": "10.18653/v1/2024.naacl-long.301"
+      }
+    },
+    {
+      "key": "kirichenko2025abstentionbench",
+      "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+      "doi": "10.52202/085713-5729",
+      "year": "2025",
+      "authors": [
+        "Kirichenko, Polina",
+        "Ibrahim, Mark",
+        "Chaudhuri, Kamalika",
+        "Bell, Samuel J."
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+        "authors": [
+          "Kirichenko, Polina",
+          "Ibrahim, Mark",
+          "Chaudhuri, Kamalika",
+          "Bell, Samuel J."
+        ],
+        "year": "2025",
+        "doi": "10.52202/085713-5729"
+      }
+    },
+    {
+      "key": "ralph2018construct",
+      "title": "Construct Validity in Software Engineering Research and Software Metrics",
+      "doi": "10.1145/3210459.3210461",
+      "year": "2018",
+      "authors": [
+        "Ralph, Paul",
+        "Tempero, Ewan"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Construct Validity in Software Engineering Research and Software Metrics",
+        "authors": [
+          "Ralph, Paul",
+          "Tempero, Ewan"
+        ],
+        "year": "2018",
+        "doi": "10.1145/3210459.3210461"
+      }
+    },
+    {
+      "key": "sainz2023nlp",
+      "title": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
+      "doi": "10.18653/v1/2023.findings-emnlp.722",
+      "year": "2023",
+      "authors": [
+        "Sainz, Oscar",
+        "Campos, Jon",
+        "Garc\u00eda-Ferrero, Iker",
+        "Etxaniz, Julen",
+        "de Lacalle, Oier Lopez",
+        "Agirre, Eneko"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
+        "authors": [
+          "Sainz, Oscar",
+          "Campos, Jon",
+          "Garc\u00eda-Ferrero, Iker",
+          "Etxaniz, Julen",
+          "de Lacalle, Oier Lopez",
+          "Agirre, Eneko"
+        ],
+        "year": "2023",
+        "doi": "10.18653/v1/2023.findings-emnlp.722"
+      }
+    },
+    {
+      "key": "jain2025livecodebench",
+      "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+      "doi": "",
+      "year": "2025",
+      "authors": [
+        "Jain, Naman",
+        "Han, King",
+        "Gu, Alex",
+        "Li, Wen-Ding",
+        "Yan, Fanjia",
+        "Zhang, Tianjun",
+        "Wang, Sida",
+        "Solar-Lezama, Armando",
+        "Sen, Koushik",
+        "Stoica, Ion"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "TITLE_NOT_FOUND",
+          "message": "No matching publication found in CrossRef for title",
+          "detail": "Best match (53%): \"Holistic evaluation of LLM-Based Code Generation\""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "arcuri2011practical",
+      "title": "A practical guide for using statistical tests to assess randomized algorithms in software engineering",
+      "doi": "10.1145/1985793.1985795",
+      "year": "2011",
+      "authors": [
+        "Arcuri, Andrea",
+        "Briand, Lionel"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "A practical guide for using statistical tests to assess randomized algorithms in software engineering",
+        "authors": [
+          "Arcuri, Andrea",
+          "Briand, Lionel"
+        ],
+        "year": "2011",
+        "doi": "10.1145/1985793.1985795"
+      }
+    },
+    {
+      "key": "ouyang2025empirical",
+      "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+      "doi": "10.1145/3697010",
+      "year": "2025",
+      "authors": [
+        "Ouyang, Shuyin",
+        "Zhang, Jie M.",
+        "Harman, Mark",
+        "Wang, Meng"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "An Empirical Study of the Non-Determinism of ChatGPT in Code Generation",
+        "authors": [
+          "Ouyang, Shuyin",
+          "Zhang, Jie M.",
+          "Harman, Mark",
+          "Wang, Meng"
+        ],
+        "year": "2025",
+        "doi": "10.1145/3697010"
+      }
+    },
+    {
+      "key": "renze2024effect",
+      "title": "The Effect of Sampling Temperature on Problem Solving in Large Language Models",
+      "doi": "10.18653/v1/2024.findings-emnlp.432",
+      "year": "2024",
+      "authors": [
+        "Renze, Matthew"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "The Effect of Sampling Temperature on Problem Solving in Large Language Models",
+        "authors": [
+          "Renze, Matthew"
+        ],
+        "year": "2024",
+        "doi": "10.18653/v1/2024.findings-emnlp.432"
+      }
+    },
+    {
+      "key": "chirkova2023codebpe",
+      "title": "CodeBPE: Investigating Subtokenization Options for Large Language Model Pretraining on Source Code",
+      "doi": "",
+      "year": "2023",
+      "authors": [
+        "Chirkova, Nadezhda",
+        "Troshin, Sergey"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "TITLE_NOT_FOUND",
+          "message": "No matching publication found in CrossRef for title",
+          "detail": "Best match (58%): \"Can Large Language Model Detect Plagiarism in Source Code?\""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "chen2024chatgpt",
+      "title": "How Is ChatGPT's Behavior Changing Over Time?",
+      "doi": "10.1162/99608f92.5317da47",
+      "year": "2024",
+      "authors": [
+        "Chen, Lingjiao",
+        "Zaharia, Matei",
+        "Zou, James"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "How Is ChatGPT\u2019s Behavior Changing Over Time?",
+        "authors": [
+          "Chen, Lingjiao",
+          "Zaharia, Matei",
+          "Zou, James"
+        ],
+        "year": "2024",
+        "doi": "10.1162/99608f92.5317da47"
+      }
+    },
+    {
+      "key": "luo2014empirical",
+      "title": "An empirical analysis of flaky tests",
+      "doi": "10.1145/2635868.2635920",
+      "year": "2014",
+      "authors": [
+        "Luo, Qingzhou",
+        "Hariri, Farah",
+        "Eloussi, Lamyaa",
+        "Marinov, Darko"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "An empirical analysis of flaky tests",
+        "authors": [
+          "Luo, Qingzhou",
+          "Hariri, Farah",
+          "Eloussi, Lamyaa",
+          "Marinov, Darko"
+        ],
+        "year": "2014",
+        "doi": "10.1145/2635868.2635920"
+      }
+    },
+    {
+      "key": "korn2026reporting",
+      "title": "Reporting LLM Prompting in Automated Software Engineering: A Guideline Based on Current Practices and Expectations",
+      "doi": "10.1145/3793655.3793719",
+      "year": "2026",
+      "authors": [
+        "Korn, Alexander",
+        "Zaruchas, Lea",
+        "Arora, Chetan",
+        "Metzger, Andreas",
+        "Smolka, Sven",
+        "Wang, Fanyu",
+        "Vogelsang, Andreas"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Reporting LLM Prompting in Automated Software Engineering: A Guideline Based on Current Practices and Expectations",
+        "authors": [
+          "Korn, Alexander",
+          "Zaruchas, Lea",
+          "Arora, Chetan",
+          "Metzger, Andreas",
+          "Smolka, Sven",
+          "Wang, Fanyu",
+          "Vogelsang, Andreas"
+        ],
+        "year": "2026",
+        "doi": "10.1145/3793655.3793719"
+      }
+    },
+    {
+      "key": "atil2025nondeterminism",
+      "title": "Non-Determinism of ``Deterministic'' LLM System Settings in Hosted Environments",
+      "doi": "10.18653/v1/2025.eval4nlp-1.12",
+      "year": "2025",
+      "authors": [
+        "At, Berk",
+        "Aykent, Sarp",
+        "Chittams, Alexa",
+        "Fu, Lisheng",
+        "Passonneau, Rebecca J.",
+        "Radcliffe, Evan",
+        "Rajagopal, Guru Rajan",
+        "Sloan, Adam",
+        "Tudrej, Tomasz",
+        "Ture, Ferhan",
+        "Wu, Zhe",
+        "Xu, Lixinyu",
+        "Baldwin, Breck"
+      ],
+      "issues": [
+        {
+          "severity": "HIGH",
+          "code": "AUTHOR_LIST_MISMATCH",
+          "message": "Author list differs: missing: at\u0131l; extra: at",
+          "detail": "Cited: ['At, Berk', 'Aykent, Sarp', 'Chittams, Alexa', 'Fu, Lisheng', 'Passonneau, Rebecca J.', 'Radcliffe, Evan', 'Rajagopal, Guru Rajan', 'Sloan, Adam', 'Tudrej, Tomasz', 'Ture, Ferhan', 'Wu, Zhe', 'Xu, Lixinyu', 'Baldwin, Breck']\nCrossRef: ['At\u0131l, Berk', 'Aykent, Sarp', 'Chittams, Alexa', 'Fu, Lisheng', 'Passonneau, Rebecca J.', 'Radcliffe, Evan', 'Rajagopal, Guru Rajan', 'Sloan, Adam', 'Tudrej, Tomasz', 'Ture, Ferhan', 'Wu, Zhe', 'Xu, Lixinyu', 'Baldwin, Breck']"
+        }
+      ],
+      "crossref": {
+        "title": "Non-Determinism of \u201cDeterministic\u201d LLM System Settings in Hosted Environments",
+        "authors": [
+          "At\u0131l, Berk",
+          "Aykent, Sarp",
+          "Chittams, Alexa",
+          "Fu, Lisheng",
+          "Passonneau, Rebecca J.",
+          "Radcliffe, Evan",
+          "Rajagopal, Guru Rajan",
+          "Sloan, Adam",
+          "Tudrej, Tomasz",
+          "Ture, Ferhan",
+          "Wu, Zhe",
+          "Xu, Lixinyu",
+          "Baldwin, Breck"
+        ],
+        "year": "2025",
+        "doi": "10.18653/v1/2025.eval4nlp-1.12"
+      }
+    },
+    {
+      "key": "gallifant2025tripod",
+      "title": "The TRIPOD-LLM reporting guideline for studies using large language models",
+      "doi": "10.1038/s41591-024-03425-5",
+      "year": "2025",
+      "authors": [
+        "Gallifant, Jack",
+        "Afshar, Majid",
+        "Ameen, Saleem",
+        "Aphinyanaphongs, Yindalon",
+        "Chen, Shan",
+        "Cacciamani, Giovanni",
+        "Demner-Fushman, Dina",
+        "Dligach, Dmitriy",
+        "Daneshjou, Roxana",
+        "Fernandes, Chrystinne",
+        "Hansen, Lasse Hyldig",
+        "Landman, Adam",
+        "Lehmann, Lisa",
+        "McCoy, Liam G.",
+        "Miller, Timothy",
+        "Moreno, Amy",
+        "Munch, Nikolaj",
+        "Restrepo, David",
+        "Savova, Guergana",
+        "Umeton, Renato",
+        "Gichoya, Judy Wawira",
+        "Collins, Gary S.",
+        "Moons, Karel G. M.",
+        "Celi, Leo A.",
+        "Bitterman, Danielle S."
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "The TRIPOD-LLM reporting guideline for studies using large language models",
+        "authors": [
+          "Gallifant, Jack",
+          "Afshar, Majid",
+          "Ameen, Saleem",
+          "Aphinyanaphongs, Yindalon",
+          "Chen, Shan",
+          "Cacciamani, Giovanni",
+          "Demner-Fushman, Dina",
+          "Dligach, Dmitriy",
+          "Daneshjou, Roxana",
+          "Fernandes, Chrystinne",
+          "Hansen, Lasse Hyldig",
+          "Landman, Adam",
+          "Lehmann, Lisa",
+          "McCoy, Liam G.",
+          "Miller, Timothy",
+          "Moreno, Amy",
+          "Munch, Nikolaj",
+          "Restrepo, David",
+          "Savova, Guergana",
+          "Umeton, Renato",
+          "Gichoya, Judy Wawira",
+          "Collins, Gary S.",
+          "Moons, Karel G. M.",
+          "Celi, Leo A.",
+          "Bitterman, Danielle S."
+        ],
+        "year": "2025",
+        "doi": "10.1038/s41591-024-03425-5"
+      }
+    },
+    {
+      "key": "kapoor2024reforms",
+      "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+      "doi": "10.1126/sciadv.adk3452",
+      "year": "2024",
+      "authors": [
+        "Kapoor, Sayash",
+        "Cantrell, Emily M.",
+        "Peng, Kenny",
+        "Pham, Thanh Hien",
+        "Bail, Christopher A.",
+        "Gundersen, Odd Erik",
+        "Hofman, Jake M.",
+        "Hullman, Jessica",
+        "Lones, Michael A.",
+        "Malik, Momin M.",
+        "Nanayakkara, Priyanka",
+        "Poldrack, Russell A.",
+        "Raji, Inioluwa Deborah",
+        "Roberts, Michael",
+        "Salganik, Matthew J.",
+        "Serra-Garcia, Marta",
+        "Stewart, Brandon M.",
+        "Vandewiele, Gilles",
+        "Narayanan, Arvind"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+        "authors": [
+          "Kapoor, Sayash",
+          "Cantrell, Emily M.",
+          "Peng, Kenny",
+          "Pham, Thanh Hien",
+          "Bail, Christopher A.",
+          "Gundersen, Odd Erik",
+          "Hofman, Jake M.",
+          "Hullman, Jessica",
+          "Lones, Michael A.",
+          "Malik, Momin M.",
+          "Nanayakkara, Priyanka",
+          "Poldrack, Russell A.",
+          "Raji, Inioluwa Deborah",
+          "Roberts, Michael",
+          "Salganik, Matthew J.",
+          "Serra-Garcia, Marta",
+          "Stewart, Brandon M.",
+          "Vandewiele, Gilles",
+          "Narayanan, Arvind"
+        ],
+        "year": "2024",
+        "doi": "10.1126/sciadv.adk3452"
+      }
+    },
+    {
+      "key": "revoredo2021study",
+      "title": "A study into the practice of reporting software engineering experiments",
+      "doi": "10.1007/s10664-021-10007-3",
+      "year": "2021",
+      "authors": [
+        "Revoredo, Kate",
+        "Djurica, Djordje",
+        "Mendling, Jan"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "A study into the practice of reporting software engineering experiments",
+        "authors": [
+          "Revoredo, Kate",
+          "Djurica, Djordje",
+          "Mendling, Jan"
+        ],
+        "year": "2021",
+        "doi": "10.1007/s10664-021-10007-3"
+      }
+    },
+    {
+      "key": "wang2025can",
+      "title": "Can LLMs Replace Human Evaluators? An Empirical Study of LLM-as-a-Judge in Software Engineering",
+      "doi": "10.1145/3728963",
+      "year": "2025",
+      "authors": [
+        "Wang, Ruiqi",
+        "Guo, Jiyu",
+        "Gao, Cuiyun",
+        "Fan, Guodong",
+        "Chong, Chun Yong",
+        "Xia, Xin"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Can LLMs Replace Human Evaluators? An Empirical Study of LLM-as-a-Judge in Software Engineering",
+        "authors": [
+          "Wang, Ruiqi",
+          "Guo, Jiyu",
+          "Gao, Cuiyun",
+          "Fan, Guodong",
+          "Chong, Chun Yong",
+          "Xia, Xin"
+        ],
+        "year": "2025",
+        "doi": "10.1145/3728963"
+      }
+    },
+    {
+      "key": "zheng2023judging",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "doi": "10.52202/075280-2020",
+      "year": "2023",
+      "authors": [
+        "Zheng, Lianmin",
+        "Chiang, Wei-Lin",
+        "Sheng, Ying",
+        "Zhuang, Siyuan",
+        "Wu, Zhanghao",
+        "Zhuang, Yonghao",
+        "Lin, Zi",
+        "Li, Zhuohan",
+        "Li, Dacheng",
+        "Xing, Eric",
+        "Zhang, Hao",
+        "Gonzalez, Joseph",
+        "Stoica, Ion"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "authors": [
+          "Zheng, Lianmin",
+          "Chiang, Wei-Lin",
+          "Sheng, Ying",
+          "Zhuang, Siyuan",
+          "Wu, Zhanghao",
+          "Zhuang, Yonghao",
+          "Lin, Zi",
+          "Li, Zhuohan",
+          "Li, Dacheng",
+          "Xing, Eric",
+          "Zhang, Hao",
+          "Gonzalez, Joseph",
+          "Stoica, Ion"
+        ],
+        "year": "2023",
+        "doi": "10.52202/075280-2020"
+      }
+    },
+    {
+      "key": "faghih2025tool",
+      "title": "Tool Preferences in Agentic LLMs are Unreliable",
+      "doi": "10.18653/v1/2025.emnlp-main.1060",
+      "year": "2025",
+      "authors": [
+        "Faghih, Kazem",
+        "Wang, Wenxiao",
+        "Cheng, Yize",
+        "Bharti, Siddhant",
+        "Sriramanan, Gaurang",
+        "Balasubramanian, Sriram",
+        "Hosseini, Parsa",
+        "Feizi, Soheil"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Tool Preferences in Agentic LLMs are Unreliable",
+        "authors": [
+          "Faghih, Kazem",
+          "Wang, Wenxiao",
+          "Cheng, Yize",
+          "Bharti, Siddhant",
+          "Sriramanan, Gaurang",
+          "Balasubramanian, Sriram",
+          "Hosseini, Parsa",
+          "Feizi, Soheil"
+        ],
+        "year": "2025",
+        "doi": "10.18653/v1/2025.emnlp-main.1060"
+      }
+    },
+    {
+      "key": "dellaporta2025do",
+      "title": "Do Prompt Patterns Affect Code Quality? A First Empirical Assessment of ChatGPT-Generated Code",
+      "doi": "10.1145/3756681.3756938",
+      "year": "2025",
+      "authors": [
+        "Della Porta, Antonio",
+        "Lambiase, Stefano",
+        "Palomba, Fabio"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Do Prompt Patterns Affect Code Quality? A First Empirical Assessment of ChatGPT-Generated Code",
+        "authors": [
+          "Della Porta, Antonio",
+          "Lambiase, Stefano",
+          "Palomba, Fabio"
+        ],
+        "year": "2025",
+        "doi": "10.1145/3756681.3756938"
+      }
+    },
+    {
+      "key": "lago2024threats",
+      "title": "Threats to Validity in Software Engineering -- hypocritical paper section or essential analysis?",
+      "doi": "10.1145/3674805.3686691",
+      "year": "2024",
+      "authors": [
+        "Lago, Patricia",
+        "Runeson, Per",
+        "Song, Qunying",
+        "Verdecchia, Roberto"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Threats to Validity in Software Engineering \u2013 hypocritical paper section or essential analysis?",
+        "authors": [
+          "Lago, Patricia",
+          "Runeson, Per",
+          "Song, Qunying",
+          "Verdecchia, Roberto"
+        ],
+        "year": "2024",
+        "doi": "10.1145/3674805.3686691"
+      }
+    },
+    {
+      "key": "montesi2008software",
+      "title": "Software engineering article types: An analysis of the literature",
+      "doi": "10.1016/j.jss.2007.11.723",
+      "year": "2008",
+      "authors": [
+        "Montesi, Michela",
+        "Lago, Patricia"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Software engineering article types: An analysis of the literature",
+        "authors": [
+          "Montesi, Michela",
+          "Lago, Patricia"
+        ],
+        "year": "2008",
+        "doi": "10.1016/j.jss.2007.11.723"
+      }
+    },
+    {
+      "key": "abraham2026silent",
+      "title": "Silent Updates: Measuring and Closing the Post-Deployment Disclosure Gap",
+      "doi": "10.1609/aies.v9i1.43123",
+      "year": "2026",
+      "authors": [
+        "Abraham, Sophia",
+        "Bucknall, Ben"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Silent Updates: Measuring and Closing the Post-Deployment Disclosure Gap",
+        "authors": [
+          "Abraham, Sophia",
+          "Bucknall, Ben"
+        ],
+        "year": "2026",
+        "doi": "10.1609/aies.v9i1.43123"
+      }
+    },
+    {
+      "key": "hussain2020study",
+      "title": "A study on the prevalence of human values in software engineering publications, 2015 -- 2018",
+      "doi": "10.1145/3377811.3380393",
+      "year": "2020",
+      "authors": [
+        "Perera, Harsha",
+        "Hussain, Waqar",
+        "Whittle, Jon",
+        "Nurwidyantoro, Arif",
+        "Mougouei, Davoud",
+        "Shams, Rifat Ara",
+        "Oliver, Gillian"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "A study on the prevalence of human values in software engineering publications, 2015 -- 2018",
+        "authors": [
+          "Perera, Harsha",
+          "Hussain, Waqar",
+          "Whittle, Jon",
+          "Nurwidyantoro, Arif",
+          "Mougouei, Davoud",
+          "Shams, Rifat Ara",
+          "Oliver, Gillian"
+        ],
+        "year": "2020",
+        "doi": "10.1145/3377811.3380393"
+      }
+    },
+    {
+      "key": "kitchenham2002preliminary",
+      "title": "Preliminary guidelines for empirical research in software engineering",
+      "doi": "10.1109/tse.2002.1027796",
+      "year": "2002",
+      "authors": [
+        "Kitchenham, B.A.",
+        "Pfleeger, S.L.",
+        "Pickard, L.M.",
+        "Jones, P.W.",
+        "Hoaglin, D.C.",
+        "El Emam, K.",
+        "Rosenberg, J."
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Preliminary guidelines for empirical research in software engineering",
+        "authors": [
+          "Kitchenham, B.A.",
+          "Pfleeger, S.L.",
+          "Pickard, L.M.",
+          "Jones, P.W.",
+          "Hoaglin, D.C.",
+          "El Emam, K.",
+          "Rosenberg, J."
+        ],
+        "year": "2002",
+        "doi": "10.1109/tse.2002.1027796"
+      }
+    },
+    {
+      "key": "dang2026validity",
+      "title": "Do LLMs Understand Validity? An Empirical Study of Machine-Generated Threats to Validity in Software Engineering",
+      "doi": "10.4230/LIPICS.ESEM.2026.76",
+      "year": "2026",
+      "authors": [
+        "Dang, Ryan",
+        "Tahsin, Noshin",
+        "Zimmermann, Thomas"
+      ],
+      "issues": [
+        {
+          "severity": "CRITICAL",
+          "code": "DOI_NOT_FOUND",
+          "message": "DOI does not exist: 10.4230/LIPICS.ESEM.2026.76",
+          "detail": ""
+        }
+      ],
+      "crossref": {
+        "title": "",
+        "authors": [],
+        "year": "",
+        "doi": ""
+      }
+    },
+    {
+      "key": "riddell2024quantifying",
+      "title": "Quantifying Contamination in Evaluating Code Generation Capabilities of Language Models",
+      "doi": "10.18653/v1/2024.acl-long.761",
+      "year": "2024",
+      "authors": [
+        "Riddell, Martin",
+        "Ni, Ansong",
+        "Cohan, Arman"
+      ],
+      "issues": [],
+      "crossref": {
+        "title": "Quantifying Contamination in Evaluating Code Generation Capabilities of Language Models",
+        "authors": [
+          "Riddell, Martin",
+          "Ni, Ansong",
+          "Cohan, Arman"
+        ],
+        "year": "2024",
+        "doi": "10.18653/v1/2024.acl-long.761"
+      }
+    }
+  ],
+  "global_issues": [
+    {
+      "severity": "LOW",
+      "code": "DUPLICATE_TITLE",
+      "message": "Possible duplicate: [angermeir2026reflections] and [angermeir2025data] have similar titles (93%)",
+      "detail": ""
+    },
+    {
+      "severity": "LOW",
+      "code": "INCONSISTENT_DOI_FORMAT",
+      "message": "Mixed DOI formats: some use URL form (https://doi.org/...), others use bare DOI",
+      "detail": ""
+    }
+  ]
+}

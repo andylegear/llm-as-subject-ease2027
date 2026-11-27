@@ -1,6 +1,13 @@
-% Section 8: Conclusion. Plan step 6.
+% Section 8: Conclusion.
 
 \section{Conclusion}\label{sec:conclusion}
 
-\draftnote{return to the rule: before treating an LLM response as evidence, check what reached the model, what the
-harness recorded, and what later changes did to the observation; what to do in the next experiment.}
+When an LLM is the subject of study, the experiment observes the model through an instrument the researcher builds:
+adapters, schema text, parameters, limits, a harness and repair scripts. We presented \nLessons lessons about that
+instrument, ordered by the stage of a study at which they apply, each with graded evidence of what the problem did
+to the data of a \nRunsAll-run experiment (\Contrib{1}, \Contrib{2}). The guidance written for such studies in
+software engineering advises a third of them explicitly and none of those about how repeated and retried runs
+become data (\Contrib{3}), and published studies rarely document the corresponding practices (\Contrib{4}). The
+lessons reduce to one rule that applies to any experiment with an LLM as the subject of study: \emph{before
+treating an LLM response as evidence, check what reached the model, what the harness recorded, and what later
+changes did to the observation.}

@@ -1,8 +1,49 @@
-% Section 2: Background and related work. Plan step 5; outline in manusResearch/output_prompt1/RELATED_WORK_OUTLINE.md.
+% Section 2: Background and related work.
+% Claims checked against the annotated background bibliography.
 
 \section{Background and Related Work}\label{sec:related}
 
-\draftnote{Baltes et al.\ taxonomy and guidelines; Sallou et al.\ threats; reproducibility studies including
-Angermeir et al.; LLM-evaluation methodology outside software engineering; experience-based methodological papers
-(Carver et al.); positioning: the contribution is the gap in guidance, the gap in documentation and the operational
-detail, not first observation of any problem.}
+\paragraph{Guidance for studies that involve LLMs}
+Baltes et al.~\cite{baltes2026guidelines} give the most comprehensive guidance for software engineering: a taxonomy
+of seven study types and eight guidelines, each split into what researchers must and should report, developed by 22
+researchers and maintained online. Sallou et al.~\cite{sallou2024breaking} set out threats that LLMs pose to
+validity and reproducibility, among them data leakage, closed models and output variability, and recommend
+mitigations such as new data samples and repeated runs. Korn et al.~\cite{korn2026reporting} examined 286 papers
+from ICSE, FSE and ASE and derived a guideline for reporting prompts. Neighbouring fields have comparable
+instruments: TRIPOD-LLM~\cite{gallifant2025tripod} extends a clinical reporting standard to LLM studies, including
+inference settings such as temperature and maximum token length, and REFORMS~\cite{kapoor2024reforms} covers
+machine-learning-based science generally. These documents are organised around what a study should report. Our
+lessons are organised around what an experimenter should check while the study runs, and RQ3 asks how far the
+two overlap for the two documents written for software engineering.
+
+\paragraph{Evidence that LLM experiments are fragile}
+Much of what our lessons address is documented as a phenomenon. Angermeir et al.\ could fully reproduce none of
+the studies they were able to execute~\cite{angermeir2026reflections}. Hosted models are not deterministic at
+temperature zero~\cite{atil2025nondeterminism,ouyang2025empirical}, and their behaviour drifts behind fixed
+names~\cite{chen2024chatgpt}, sometimes without any public disclosure or version
+change~\cite{abraham2026silent}. Small changes to model-visible text change measured
+performance~\cite{sclar2024quantifying,mizrahi2024state}, and editing only a tool's description changes how often an
+agent calls it~\cite{faghih2025tool}, although not every prompt variation matters for every
+outcome~\cite{dellaporta2025do}. The interface through which a model acts shapes what it
+achieves~\cite{yang2024sweagent,patil2025berkeley}. Contamination inflates benchmark
+results~\cite{sainz2023nlp,riddell2024quantifying}, which fresh or time-sliced stimuli are meant to
+prevent~\cite{jain2025livecodebench}, and refusal and abstention are measurable behaviours with their own
+benchmarks~\cite{rottger2024xstest,kirichenko2025abstentionbench}. We therefore do not claim to be the first to
+observe any of these problems. What we add is how each enters an experiment through the researcher's own harness,
+what it did to the data of one audited study, and whether the guidance and published practice of software
+engineering address it.
+
+\paragraph{Lessons learned and meta-research in software engineering}
+Experience reports are an established genre in software engineering~\cite{montesi2008software}, and lessons drawn
+from running studies have shaped its methods before: Carver et al.~\cite{carver2003issues} distilled what
+experiments with student participants teach about using students as subjects, the model for this paper. General
+guidance for experiments~\cite{kitchenham2002preliminary} already covers several of our type~\TypeB lessons, such
+as sizing a study to the precision it needs, and we cite it where it applies. Our documentation check follows a line
+of studies that code published papers against a set of items: Revoredo et al.\ assessed how controlled experiments
+report what reporting guidelines ask for~\cite{revoredo2021study}, Perera et al.\ coded ICSE and other papers for
+human values~\cite{hussain2020study}, and Lago et al.\ examined how distinguished ICSE papers treat threats to
+validity~\cite{lago2024threats}. Using an LLM as the coder follows evidence that LLM judges can approach human
+agreement~\cite{zheng2023judging}, tempered by evidence of their biases in software engineering
+tasks~\cite{wang2025can}; Dang et al.\ recently had an LLM generate threats to validity for a corpus of ICSE
+papers and compared them with the authors' own~\cite{dang2026validity}. As in those studies, we calibrate the judge
+against human coding and report the agreement.

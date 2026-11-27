@@ -1,6 +1,44 @@
-% Section 7: Threats to validity. Plan step 6.
+% Section 7: Threats to validity.
+% Sources: EASE2027_Drafting_Package/PAPER_NOTES.md sec. 11; groundingOptionDSubExperiment/analysis/COMBINED_ANALYSIS.md
+% sec. 3.5, 4.6, 5, 9.3, 13.3.
 
 \section{Threats to Validity}\label{sec:threats}
 
-\draftnote{one study as the origin; retrospective audit; single coder for guidance; LLM judge and dependent
-calibration; documentation is not practice; one venue and year; terminology scope.}
+\paragraph{One study as the origin}
+The lessons arose in one experiment: a token-relay task, run through tool calls, with fresh synthetic stimuli, many
+providers and many repetitions per cell. The actions transfer more readily than the magnitudes. Checking that a
+treatment reached the model or keeping every attempt applies to any experiment with an LLM as the subject of study;
+the rates, rankings and costs we report do not, and some lessons apply only in part elsewhere: L2 most where models
+read tool schemas, L5 where fresh stimuli serve the construct, L12 where inference is paid for. Like Carver et
+al.'s lessons~\cite{carver2003issues}, ours have not been tested as an intervention, and we do not claim that
+following them prevents the problems. They are not exhaustive either: our scope test set aside lessons that
+apply to any system under test.
+
+\paragraph{A retrospective audit}
+The audit reconstructed events from stored data, code and file times. The final code does not authenticate every
+historical request, pilot data were not retained, and the missing usage and stop reasons limit what can be
+measured; we report such effects as bounded or provenance evidence rather than as measurements. Classifying
+incidents as loud or silent, parts of the reconstruction, and the rules of the label census rest on one analyst, and
+the census rules were adjusted after mislabels had been inspected.
+
+\paragraph{Guidance coding}
+One author coded the lessons against two documents. Other instruments, such as TRIPOD-LLM~\cite{gallifant2025tripod},
+might cover more, and Baltes et al.'s guidelines are maintained as a living document; we coded the published
+version. The supporting passages are in the archive so that each code can be checked.
+
+\paragraph{The LLM judge}
+The judge's agreement was measured against a reference that the same author coded and then adjudicated with both
+labels visible, on a calibration set enriched for rare items. The agreement therefore describes concordance with
+that reference, not accuracy. We had planned to refine every item whose agreement fell below $\kappa=0.70$; this
+was not done for \nItemsBelowKappa items, four of them execution items. While the checklist was developed, only the
+wording of hygiene and intermediate items was tightened, which narrowed the judge-only gap from about
+\gapBefore to \gapAfter points; execution items were not revised. The direction of the contrast
+survives every treatment of uncertain labels we tried, but individual item counts should be read as approximate.
+
+\paragraph{Documentation is not practice}
+The check reads paper bodies, not the studies' logs or artefacts. Among the papers whose artefacts Angermeir et al.\
+describe, temperature appears in the artefact but not in the paper for \nTempArtefactOnly of \nArtefactDetail, so
+an undocumented practice may still have been carried out. Our counts concern what readers and reviewers can see.
+The \nEligible papers are all the eligible main-track papers of one venue and year, chosen through a screen
+that excluded \nBorderline borderline papers, and several share authors; the counts describe that set and are
+not estimates for software engineering research in general or for trends over time.
