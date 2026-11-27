@@ -1,0 +1,6 @@
+item,group,y,yes,papers,pct,err_minus,err_plus
+Q2,hygiene,4.5,16,30,53.33,17.19,16.43
+Q4,hygiene,3.5,11,30,36.67,14.79,17.82
+Q9,hygiene,2.5,15,30,50.0,16.85,16.85
+Q10,hygiene,1.5,18,30,60.0,17.68,15.41
+Q13,hygiene,0.5,23,30,76.67,17.59,11.54

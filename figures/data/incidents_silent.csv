@@ -1,0 +1,7 @@
+id,lifecycle_phase,lag_h,y
+INC-08,piloting,0.08333333333333333,4.0
+INC-07,piloting,4.0,4.14
+INC-09,piloting,7.0,4.28
+INC-11,instrumentation,0.7,3.0
+INC-21,execution,0.8833333333333333,1.8599999999999999
+INC-30,execution,13.633333333333333,2.0

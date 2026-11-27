@@ -1,0 +1,30 @@
+% L6 figure. Data: figures/data/sizing.csv, written by tools/figure_data.py from m2_6_precision.csv
+% (bootstrap with replacement, 200 resamples per size; mA sec. 6.4).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.3cm, xmin=5, xmax=105, ymin=0.4, ymax=1.03,
+  xtick={10,20,...,100}, ytick={0.4,0.5,...,1.0},
+  xlabel={Runs per cell}, ylabel={Share of resamples},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize}, axis line style={black!50},
+  ymajorgrids, grid style={black!12},
+  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1,
+    at={(0.98,0.04)}, anchor=south east, row sep=-1pt},
+]
+\addplot[black, thick, mark=*, mark size=1.3pt] table[x=n_per_cell, y=core_all, col sep=comma] {figures/data/sizing.csv};
+\addlegendentry{Headline conclusions, jointly}
+\addplot[black!50, mark=square*, mark size=1.2pt] table[x=n_per_cell, y=tau_ge_090, col sep=comma] {figures/data/sizing.csv};
+\addlegendentry{Model order, $\tau_b \geq 0.9$}
+\addplot[black, densely dashed, mark=o, mark size=1.4pt] table[x=n_per_cell, y=best_same, col sep=comma] {figures/data/sizing.csv};
+\addlegendentry{Best model}
+\end{axis}
+\end{tikzpicture}
+\caption{How often a retrospective bootstrap of our data recovers three kinds of claim at a given number of runs per
+cell. Headline conclusions: the length trend, the worst model, the bottom three, a rank correlation of at least 0.9
+and a rate within one point, jointly.}
+\Description{A line chart of the share of bootstrap resamples that recover each claim, against runs per cell from 10
+to 100. Headline conclusions rise from 0.61 at 10 runs to 0.96 at 40 and 0.98 at 100. Model order rises from 0.81 to
+0.99 at 40 and 1.0 at 100. The best model rises unevenly from 0.48 to 0.83 at 100.}
+\label{fig:sizing}
+\end{figure}
