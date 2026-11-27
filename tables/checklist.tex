@@ -1,28 +1,30 @@
-\begin{table*}[t]
+\begin{table}[t]
 \caption{The checklist items reported in this paper, by group, with the lessons each measures directly or, in
 parentheses, as a neighbouring practice, and the number of the \nEligible papers documenting each (hybrid basis;
-``unclear'' counted as not documented). Two further items (Q7, Q11), whose lessons fell outside our scope, are reported only in
-the archive.}
+``unclear'' counted as not documented). Two further items (Q7, Q11), whose lessons fell outside our scope, are
+reported only in the archive.}
 \label{tab:checklist}
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}lXlr@{\hspace{1.5em}}lXlr@{}}
+\begin{tabularx}{\columnwidth}{@{}lXlr@{}}
 \toprule
-\multicolumn{4}{@{}l}{\emph{Execution: \execYes of \execCells item--paper cells (\execPct)}} &
-\multicolumn{4}{l@{}}{\emph{Methods hygiene: \hygYes of \hygCells cells (\hygPct)}} \\
-Item & Practice documented in the paper & Lessons & $n$ & Item & Practice documented in the paper & Lessons & $n$ \\
+Item & Practice documented in the paper & Lessons & $n$ \\
 \midrule
-Q1 & Refusals, abstentions or non-answers coded separately & L3 (L2) & 1 &
+\multicolumn{4}{@{}l}{\emph{Execution: \execYes of \execCells item--paper cells (\execPct)}} \\
+Q1 & Refusals, abstentions or non-answers coded separately & L3 (L2) & 1 \\
+Q3 & Generation limits, and how they were chosen or checked & L8 & 4 \\
+Q5 & Model or API changes detected or handled & L7, L9 & 3 \\
+Q6 & Timeouts, rate limits, retries or incomplete calls handled & (L10, L11) & 1 \\
+Q8 & Cost, token use or API budget reported & L12 & 5 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Methods hygiene: \hygYes of \hygCells cells (\hygPct)}} \\
 Q2 & Raw outputs inspected manually & L4 & 16 \\
-Q3 & Generation limits, and how they were chosen or checked & L8 & 4 &
 Q4 & Failure taxonomy defined from inspected failures & L4 & 11 \\
-Q5 & Model or API changes detected or handled & L7, L9 & 3 &
 Q9 & Training-data contamination discussed or mitigated & L5 & 15 \\
-Q6 & Timeouts, rate limits, retries or incomplete calls handled & (L10, L11) & 1 &
 Q10 & Integrity of results, scoring or pipeline validated & (L10) & 18 \\
-Q8 & Cost, token use or API budget reported & L12 & 5 &
 Q13 & Whether the measure captures its construct discussed & (L1, L4) & 23 \\
 \midrule
-\multicolumn{8}{@{}l}{\emph{Neighbouring item only:} Q12, production realism assessed or discussed, (L2), 11 papers.} \\
+\multicolumn{4}{@{}l}{\emph{Neighbouring item only}} \\
+Q12 & Production realism assessed or discussed & (L2) & 11 \\
 \bottomrule
 \end{tabularx}
-\end{table*}
+\end{table}
