@@ -155,6 +155,16 @@
 \defnum{\nMisRefusal}{4}               % ... refusals
 \defnum{\topFailA}{15}                 % best model: failures of 3,000 runs
 \defnum{\topFailB}{20}                 % runner-up: failures of 3,000 runs
+% RQ2 bounds and top-two intervals (mainAnalysis/copilot/tables/m3_10_rq2_bounds.csv, m3_10_top_two.csv)
+\defnum{\dfrRidBound}{9.55\%}          % decoded-identifier substitutions not counted (L2 upper bound)
+\defnum{\dfrRidDelta}{8.40}           % pp
+\defnum{\dfrEmptyBound}{17.29\%}       % empty-object responses not counted (L1, L8 upper bound)
+\defnum{\nFailGooglePath}{1{,}821}     % failures in runs on the user-text tool-result path (L1)
+\defnum{\nFailAll}{8{,}620}
+\defnum{\minModelFailPct}{0.47\%}      % lowest per-model failure rate under any correction or bound
+\defnum{\ciTopA}{0.28--0.82\%}         % Clopper-Pearson 95%, 15/3,000
+\defnum{\ciTopB}{0.41--1.03\%}         % 20/3,000
+\defnum{\fisherTop}{0.50}              % Fisher exact p, top two models
 \defnum{\nExecFound}{13}               % judge-yes execution quotes located (gA sec. 9.1)
 \defnum{\nExecSetup}{8}                % of which in the experimental setup (61.5%)
 \defnum{\promptReportedPct}{77\%}      % our 30 papers reporting prompts (Angermeir codes)

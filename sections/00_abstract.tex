@@ -5,9 +5,10 @@ provider APIs that each work differently, and can change behind a fixed name. We
 practice. After running a \nRunsAll-run software architecture experiment with \nModels LLMs, we audited our own
 study and reconstructed \nIncidents incidents, \nSilent of which raised no error when they happened. From them we
 draw \nLessons lessons for designing, checking and collecting such experiments, each graded by the evidence of what
-the problem did to our data. Correcting the problems barely moved the experiment's headline failure rate of
-\dfrMain, but changed which model ranked best, what the failures were, and whether one experimental factor had been
-applied at all; redefining what counts as a failure lowered the rate itself to \dfrCorrOnly. Current guidance for
+the problem did to our data. Correcting the problems moved the experiment's headline failure rate of \dfrMain by
+under half a percentage point, but changed what the failures were and whether one experimental factor had been
+applied at all; redefining what counts as a failure lowered the rate to \dfrCorrOnly, and one problem we could only
+bound might have lowered it almost as far. None of this changed the study's architectural conclusion. Current guidance for
 LLM studies advises \nExplicit of the lessons explicitly and none about duplicate runs or retries, and the
 \nEligible LLM experiments of the ICSE~2024 main track document how their runs were executed in \execPct of
 paper--practice pairs, against \hygPct for familiar methods-hygiene practices. The code around the model shapes

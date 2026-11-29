@@ -48,21 +48,19 @@ absence most affected our data (L8, L12).
 
 \paragraph{Engineering habits become sampling decisions}
 Resumable runs, retries and clean-up scripts are good engineering. With a stochastic model they decide which
-observations exist: a rerun adds one (L10), a retry replaces one (L11), and a clean-up chooses among them. None of
-this is new in principle; variation between runs is long recognised for randomised
-algorithms~\cite{arcuri2011practical}, and rerunning a flaky test until it passes is a known way to hide
-flakiness~\cite{luo2014empirical}. What is new is where the decision is made. In our study it was made in harness and
+observations exist: a rerun adds one (L10), a retry replaces one (L11), and a clean-up chooses among them. The
+principle is known (L10, L11); what is new is where the decision is made. In our study it was made in harness and
 repair code, by whoever wrote it, well before anyone analysed the data. Neither guidance document addresses it. We
 suggest fixing in the analysis plan which attempt counts as the observation, and treating repair scripts as
 interventions with a scope and a log.
 
-\paragraph{Rates are robust; rankings and composition are not}
-Our headline failure rate barely moved under any of the problems (Table~\ref{tab:scenarios}). What moved were the claims
-built on it. The two best models differ by \topFailA and \topFailB failures in 3,000 runs each, so which model
-ranked first depended on the de-duplication rule (L10) and on the re-rolled outcomes (L11); what the failures were
-depended on the parser and the tool description (L2, L3, L4); and whether temperature had an effect depended on
-whether it was ever set (L7). A change of definition lowered the rate itself from \dfrMain to \dfrCorrOnly and turned
-the worst model into the best (L4). A study that claims a rate can tolerate more of these problems than a study that
+\paragraph{Corrections left the rate; bounds and rankings did not}
+Every correction we could make left our headline failure rate within half a percentage point
+(Table~\ref{tab:scenarios}). What moved were the claims built on it. The two best models fail \topFailA and
+\topFailB times in 3,000 runs each, a difference the data cannot resolve (Fisher's $p=\fisherTop$), so which model
+ranked first was decided by the de-duplication rule (L10) and the re-rolled outcomes (L11): where models are nearly
+tied, an unchecked harness can settle a ranking the data cannot. A change of definition lowered the rate itself from \dfrMain to \dfrCorrOnly and turned
+the worst model into the best (L4), and the tool description may account for almost as much (L2, bounded). In our data, a study that claims a rate can tolerate more of these problems than a study that
 claims a ranking, and the replication needed for a ranking is far greater: in our data, 40 runs per cell recovered
 the headline conclusions in \recJointForty{} of resamples, but 100 identified the best model in only
 \recBestHundred{} (Figure~\ref{fig:sizing}). Stating each claim's type and checking it against alternative
@@ -82,6 +80,6 @@ reached each model, how non-answers were handled, what was retried, and which ob
 repeated. For the \emph{authors of guidance}, they suggest pairing reporting items with a check that the reported
 setting took effect, and adding advice for the stage at which runs become data, which neither guidance document
 covers. For \emph{engineers building LLM-integrated software}, the same mechanisms can act in production: a retry that
-re-rolls an answer can inflate observed reliability (L11), a parameter dropped for some models can change behaviour without
-an error (L7), an unlogged served version can leave incidents undiagnosable (L9), and schema wording can change what an
-agent sends (L2). Our source study met each of them before it could answer its architectural question.
+re-rolls an answer can inflate observed reliability (L11), a parameter dropped for some models can change behaviour
+without an error (L7), and an unlogged served version can leave incidents undiagnosable (L9). Our source study met each of them; none changed its architectural conclusion, but several changed
+what it could claim about individual models.

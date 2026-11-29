@@ -1,8 +1,9 @@
 % Source: mainAnalysis/COMBINED_ANALYSIS.md sec. 6.1-6.2 (m2_3_scenarios.csv and related tables).
 \begin{table}[t]
 \caption{Failure rate of the \nRunsTool tool-call runs when each problem is undone, $\tau_b$ against the analysed
-model order, and whether the best model changes. The two best models fail \topFailA and \topFailB times in 3,000
-runs.}
+model order, and whether the best model changes. Bounds assume the problem caused every affected failure. The two
+best models fail \topFailA and \topFailB times in 3,000 runs (95\% exact intervals \ciTopA and \ciTopB; Fisher's
+$p=\fisherTop$), so no best model is identifiable.}
 \label{tab:scenarios}
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}Xrrrl@{}}
@@ -13,8 +14,10 @@ As analysed & 17.96 & & 1 & \\
 Label census applied (L4) & 18.02 & $+0.06$ & 1.00 & same \\
 Only corrupted tokens count as defects (L4) & 7.28 & $-10.68$ & 0.43 & worst \\
 Documented de-duplication rule (L10) & 17.98 & $+0.02$ & 0.98 & changes \\
-Duplicate runs kept (L10) & 16.98 & $-0.98$ & 0.98 & changes \\
-Re-rolled outcomes restored, bounded (L11) & 18.35 & $+0.39$ & 0.92 & changes \\
+Duplicate runs kept, sensitivity (L10) & 16.98 & $-0.98$ & 0.98 & changes \\
+Re-rolled outcomes restored, bound (L11) & 18.35 & $+0.39$ & 0.92 & changes \\
+Decoded identifiers not failures, bound (L2) & 9.55 & $-8.40$ & 0.63 & changes \\
+Empty responses not failures, bound (L1, L8) & 17.29 & $-0.67$ & 0.96 & same \\
 \bottomrule
 \multicolumn{5}{@{}l}{\footnotesize ``worst'': the model ranked worst as analysed becomes the best.}
 \end{tabularx}
