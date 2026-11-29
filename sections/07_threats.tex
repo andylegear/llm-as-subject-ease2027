@@ -8,17 +8,17 @@ We follow the classification of Wohlin et al.~\cite{wohlin2024experimentation}. 
 study: the lessons drawn from our experiment (RQ1, RQ2) and the check of guidance and published papers (RQ3, RQ4).
 
 \paragraph{Conclusion validity}
-The RQ4 counts depend on the reliability of the LLM judge. Its agreement was measured against a reference that the
-same author coded and then adjudicated with both labels visible, on a calibration set enriched for rare items. The
-agreement therefore describes concordance with that reference, not accuracy. We had planned to refine every item
-whose agreement fell below $\kappa=0.70$; this was not done for \nItemsBelowKappa items, four of them execution
-items. While the checklist was developed, only the wording of hygiene and intermediate items was tightened, which
-narrowed the judge-only gap from about \gapBefore to \gapAfter points on the full checklist; execution items were
-not revised. The rewording therefore worked against the contrast we report, not for it. The direction of the contrast
-survives every treatment of uncertain labels we tried, the human-coded papers alone and the reliable items alone
+The RQ4 counts rest on the human coding of \nCalib papers and on how faithfully the LLM judge extended it to the
+other 20. The judge's agreement was measured against the human reference, which the same author coded and then
+adjudicated with both labels visible, on a calibration set enriched for rare items; it therefore describes
+concordance with that reference, not accuracy. While the checklist was developed, only the wording of hygiene and
+intermediate items was tightened, which narrowed the gap in the LLM judge's coding from about \gapBefore to
+\gapAfter percentage points on the full checklist; execution items were not revised. The rewording therefore worked
+against the contrast we report, not for it. The gap between execution and hygiene documentation survives every
+treatment of uncertain labels we tried, the human-coded papers alone and the reliable items alone
 (Section~\ref{sec:rq4}), but individual
 item counts should be read as approximate. On the lesson side, the rules of the label census were adjusted after
-mislabels had been inspected; the census moved the headline rate by \dfrStrictDelta{} points, so no conclusion rests
+mislabels had been inspected; the census moved the headline rate by \dfrStrictDelta{} percentage points, so no conclusion rests
 on those rules.
 
 \paragraph{Internal validity}
@@ -29,11 +29,11 @@ reconstruction, rest on one analyst; every effect is graded and the ledger archi
 
 \paragraph{Construct validity}
 Three constructs are measured indirectly. The first is the effect behind a lesson: the missing usage and stop
-reasons limit what can be measured, so we report such effects as bounded or provenance evidence rather than as
-measurements. The second is whether guidance advises a practice. One author coded the lessons against two
-documents, without a second coder; other instruments, such as TRIPOD-LLM~\cite{gallifant2025tripod}, might cover more, and Baltes et al.'s
-guidelines are maintained as a living document; we coded the published version. The supporting passages are in the
-archive so that each code can be checked. The third is whether a study followed a practice. The check reads paper
+reasons limit what can be measured, so we report such effects as bounded estimates or, where the record is missing
+altogether, as provenance evidence (Section~\ref{sec:derivation}). The second is whether guidance advises a
+practice. One author coded the lessons against two documents, and the rigour of this coding would benefit from
+additional human coders; other instruments, such as TRIPOD-LLM~\cite{gallifant2025tripod}, might cover more, and Baltes et al.'s
+guidelines are maintained as a living document; we coded the published version. The third is whether a study followed a practice. The check reads paper
 bodies, not the studies' logs or artefacts. Among the papers whose artefacts Angermeir et al.\ describe, temperature
 appears in the artefact but not in the paper for \nTempArtefactOnly of \nArtefactDetail, so an undocumented practice
 may still have been carried out. Our counts concern what readers and reviewers can see.
@@ -43,8 +43,8 @@ The lessons arose in one software architecture experiment: a token-relay task in
 tool calls, with fresh synthetic stimuli, many
 providers and many repetitions per cell. The actions transfer more readily than the magnitudes. Checking that a
 treatment reached the model or keeping every attempt should apply to any experiment with an LLM as the subject of study;
-the rates, rankings and costs we report do not, and some lessons apply only in part elsewhere: L2 most where models
-read tool schemas, L5 where fresh stimuli serve the construct, L12 where inference is paid for. Lessons about tool
+the rates, rankings and costs we report do not, and some lessons apply only in part elsewhere: L2 applies most where
+models read tool schemas, L5 where fresh stimuli suit the construct, and L12 where inference is paid for. Lessons about tool
 interfaces transfer most directly to evaluations of LLM-based software engineering tools and agents. Like Carver et
 al.'s lessons~\cite{carver2003issues}, ours have not been tested as an intervention, and we do not claim that
 following them prevents the problems; we offer them as rules to be tested in other studies. They are not exhaustive either: our scope test set aside lessons that

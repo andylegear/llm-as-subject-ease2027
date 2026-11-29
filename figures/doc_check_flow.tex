@@ -1,0 +1,27 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, text width=1.22cm, minimum height=0.95cm, align=center,
+    font=\scriptsize, inner sep=2pt},
+  hum/.style={box, fill=black!8},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick},
+  node distance=0.27cm]
+\node[box] (c1) {\nCorpusRows ICSE~2024 papers};
+\node[box, right=of c1] (c2) {\nMainTrack in the main track};
+\node[box, right=of c2] (c3) {\nWithExperiment with an experiment};
+\node[hum, right=of c3] (c4) {Author decides; \nBorderline excluded};
+\node[box, right=of c4] (c5) {\nEligible eligible papers};
+\node[hum, below=0.55cm of c5] (h) {Human coder: \nCalib papers};
+\node[box, left=of h] (j) {LLM judge, calibrated: all \nEligible};
+\node[hum, left=of j] (a) {Human adjudicates; $\kappa$};
+\node[box, left=of a, text width=2.71cm] (r) {Counts: human reference for \nCalib papers, LLM judge for 20};
+\foreach \x/\y in {c1/c2, c2/c3, c3/c4, c4/c5, c5/h, h/j, j/a, a/r} \draw[arr] (\x) -- (\y);
+\end{tikzpicture}
+\caption{The documentation check. Shaded steps are human; the human coding is the reference against which the LLM
+judge was calibrated.}
+\Description{Nine boxes connected by arrows. First row: 109 ICSE 2024 papers, 48 in the main track, 41 with an
+experiment, author decides with 11 borderline papers excluded, 30 eligible papers. Second row, right to left: human
+coder codes 10 papers, LLM judge calibrated against that coding codes all 30, human adjudicates disagreements and
+agreement is measured with kappa, and counts use the human reference for 10 papers and the LLM judge for 20.}
+\label{fig:checkflow}
+\end{figure}

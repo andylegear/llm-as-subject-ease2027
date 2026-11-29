@@ -1,19 +1,14 @@
-\textbf{Context.} When a large language model (LLM) is the subject of study (the system whose behaviour is measured,
-not a simulated participant), as when software engineering research
-benchmarks LLMs or evaluates LLM-based tools, familiar experimental practice meets a subject that reads every word it is given, answers differently each
-time, may decline to answer, is reached through provider APIs that each work differently, and can change behind a
-fixed name.
-\textbf{Objective.} To give researchers who plan or run such experiments practical lessons, grounded in evidence of
-what each problem does to the data, and to set them against current guidance and reporting practice.
-\textbf{Method.} We audited a \nRunsAll-run software architecture experiment with \nModels LLMs, kept the lessons whose problems arise
-because the subject is an LLM or that an LLM makes worse, and graded the evidence for each. We coded the lessons
-against two guidance documents for LLM studies in software engineering and checked \nEligible ICSE~2024 papers for
-the corresponding practices.
-\textbf{Results.} \nLessons lessons, seven specific to LLMs, cover design, checks before scaling, and collection.
-Correcting the data moved the headline failure rate by under half a point but altered rankings, the make-up of
-failures and whether a factor was manipulated at all; the definition of failure moved it by \dfrCorrOnlyDelta{}
-points. \nSilent of \nIncidents incidents raised no error. Guidance advises \nExplicit lessons explicitly and none
-about duplicate runs or retried outcomes; the papers report execution practices in \execPct of item--paper cells
-against \hygPct for methods hygiene.
-\textbf{Conclusion.} The instrument around the model shapes what the experiment observes and needs checking, not
-only reporting.
+Software engineering researchers increasingly run experiments in which a large language model (LLM) is the subject
+of study, benchmarking models or evaluating tools built on them. The experiments look familiar, but the subject is
+not: a model reads every word it is given, answers differently each time, may decline to answer, is reached through
+provider APIs that each work differently, and can change behind a fixed name. We report what this meant in
+practice. After running a \nRunsAll-run software architecture experiment with \nModels LLMs, we audited our own
+study and reconstructed \nIncidents incidents, \nSilent of which raised no error when they happened. From them we
+draw \nLessons lessons for designing, checking and collecting such experiments, each graded by the evidence of what
+the problem did to our data. Correcting the problems barely moved the experiment's headline failure rate of
+\dfrMain, but changed which model ranked best, what the failures were, and whether one experimental factor had been
+applied at all; redefining what counts as a failure lowered the rate itself to \dfrCorrOnly. Current guidance for
+LLM studies advises \nExplicit of the lessons explicitly and none about duplicate runs or retries, and the
+\nEligible LLM experiments of the ICSE~2024 main track document how their runs were executed in \execPct of
+paper--practice pairs, against \hygPct for familiar methods-hygiene practices. The code around the model shapes
+what an experiment observes, and it needs checking, not only reporting.

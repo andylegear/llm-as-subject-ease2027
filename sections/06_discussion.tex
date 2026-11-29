@@ -38,8 +38,7 @@ be recovered afterwards.
 \paragraph{Reporting a setting is not checking it}
 The guidance covers six lessons only in part, and in each case it asks researchers to report something the lesson
 asks them to check (Section~\ref{sec:rq3}). The two are not the same. A report records the configured value; a check
-establishes the realised one. Following the reporting advice to the letter, we would have reported two
-temperatures for \nNoTempRuns runs that never received them. The
+establishes the realised one. The
 documentation check shows the same gap from the other side: published studies document the hygiene of their
 methods far more often than the execution of their runs (\hygPct against \execPct; Section~\ref{sec:rq4}), so a
 reviewer rarely sees the information needed to ask whether a setting took effect. We are not outside this pattern.
@@ -58,12 +57,11 @@ suggest fixing in the analysis plan which attempt counts as the observation, and
 interventions with a scope and a log.
 
 \paragraph{Rates are robust; rankings and composition are not}
-Our headline failure rate barely moved under any of the problems: by \dfrStrictDelta{} points after the label census
-and by \dfrReRollDelta{} after restoring re-rolled outcomes (Table~\ref{tab:scenarios}). What moved were the claims
+Our headline failure rate barely moved under any of the problems (Table~\ref{tab:scenarios}). What moved were the claims
 built on it. The two best models differ by \topFailA and \topFailB failures in 3,000 runs each, so which model
 ranked first depended on the de-duplication rule (L10) and on the re-rolled outcomes (L11); what the failures were
 depended on the parser and the tool description (L2, L3, L4); and whether temperature had an effect depended on
-whether it was ever set (L7). A change of definition moved the rate itself by \dfrCorrOnlyDelta{} points and turned
+whether it was ever set (L7). A change of definition lowered the rate itself from \dfrMain to \dfrCorrOnly and turned
 the worst model into the best (L4). A study that claims a rate can tolerate more of these problems than a study that
 claims a ranking, and the replication needed for a ranking is far greater: in our data, 40 runs per cell recovered
 the headline conclusions in \recJointForty{} of resamples, but 100 identified the best model in only
@@ -82,7 +80,7 @@ trace one run per provider and model from design to stored record, confirm the r
 value of every factor, keep every response and attempt, and fix in advance which observation counts. For \emph{reviewers}, they suggest four questions a paper should answer: what
 reached each model, how non-answers were handled, what was retried, and which observation was kept when a run was
 repeated. For the \emph{authors of guidance}, they suggest pairing reporting items with a check that the reported
-setting took effect, and adding advice for the stage at which runs become data, which neither document we examined
+setting took effect, and adding advice for the stage at which runs become data, which neither guidance document
 covers. For \emph{engineers building LLM-integrated software}, the same mechanisms can act in production: a retry that
 re-rolls an answer can inflate observed reliability (L11), a parameter dropped for some models can change behaviour without
 an error (L7), an unlogged served version can leave incidents undiagnosable (L9), and schema wording can change what an

@@ -70,13 +70,14 @@ the harness found nothing to parse, not what the model did.
 L4 (\TypeB) applies a familiar practice, defining and inspecting an outcome taxonomy, to open-ended LLM responses.
 Our classifier reproduced all stored labels, yet a census relabelled \nRelabel rows. Of these, \nAbstMis were
 abstentions that belonged to other categories (\pctAbstMis of \nAbst abstentions): \nMisTrunc were truncated tokens, \nMisSubst
-substitutions and \nMisRefusal refusals; the other \nRelabelOther were mostly prefix cuts and non-literal arguments. The headline failure rate moved by only
-\dfrStrictDelta{} points; but counting only corrupted tokens as defects, rather than every failure to relay the
-token, lowered it by \dfrCorrOnlyDelta{} points and turned the worst model into the best (Kendall's
-$\tau_b=\tauCorrOnly$; measured). Deciding what counts as a failure is the test-oracle problem~\cite{barr2015oracle},
+substitutions and \nMisRefusal refusals; the other \nRelabelOther were mostly prefix cuts and non-literal arguments.
+The headline failure rate moved by only \dfrStrictDelta{} percentage points; but counting only corrupted tokens as
+defects, rather than every failure to relay the token, lowered it from \dfrMain to \dfrCorrOnly and turned the worst
+model into the best (Kendall's $\tau_b=\tauCorrOnly$, a rank correlation in which 1 means the same model order;
+measured). Deciding what counts as a failure is the test-oracle problem~\cite{barr2015oracle},
 and construct definitions deserve the attention software engineering methodology
-already gives them~\cite{ralph2018construct}: for LLM outputs, the definition of failure moved our failure rate
-more than any operational error did. L5 (\TypeA): we generated a fresh token for every run, and all \nRunsAll were unique.
+already gives them~\cite{ralph2018construct}: choosing what counts as a failure moved our failure rate more than ten
+times as much as any harness error did. L5 (\TypeA): we generated a fresh token for every run, and all \nRunsAll were unique.
 This reduces exact-instance contamination~\cite{sainz2023nlp,jain2025livecodebench} but cannot exclude memorised
 formats. L6 (\TypeB): because a model can answer the same request differently, each cell (one model at one
 combination of token length, context depth and temperature) is run many times, and the number of runs decides which
@@ -97,7 +98,7 @@ hold: providers accept different parameters for different models, and some reaso
 temperature at all. Our design crossed two temperatures with all \nModels models. When early requests to two
 reasoning models failed, the fix was to stop sending the parameter to them, while the design, the run labels and
 the analysis kept both temperatures. As a result, \nNoTempRuns runs labelled 0.0 or 0.7 ran at the provider's
-default (measured from code). Pooling them, though their two labels marked no real difference, diluted the estimated temperature effect from \tempEffectSupported{}
+default (measured from code). Pooling them, though their two labels marked no real difference, diluted the estimated temperature effect from \tempEffectSupported{} percentage
 points across the 14 models that accept the parameter to \tempEffectPooled{} points across all \nModels, an
 understatement of \tempDilution{} (measured). A loud error had been replaced by a silent mislabel. Configuration
 errors are a leading cause of failures in software systems~\cite{xu2015configuration}; this one raised none.
@@ -160,7 +161,7 @@ stayed in use during the main study. None of the first \nPreFix tool-arm results
 is not an artefact of which models ran first: within the same model and token length, \nWithinAbstAfter of
 \nWithinAfter results recorded after the last scrub are abstentions, against none of \nWithinBefore before it (measured). That the
 deleted outcomes were abstentions is inferred from the script's criterion and timing. Had their first outcomes been
-kept, the overall failure rate would rise by \dfrReRollDelta{} points (\nRerunFailedAgain of the reruns failed anyway,
+kept, the overall failure rate would rise by \dfrReRollDelta{} percentage points (\nRerunFailedAgain of the reruns failed anyway,
 so restoring the deletions adds \nRestoredFailures failures), and the best-ranked model would move from
 \dfrKept{} to \dfrPreserved{} and fall to fourth place (bounded). \textit{Rule.} Retry transport errors such as
 timeouts and server errors, never model outcomes; keep every attempt with its outcome; mark replacements; and give
@@ -170,8 +171,8 @@ model outcome has to be drawn in code before collection starts. An abstention is
 \paragraph{L12 in brief}
 L12 (\TypeB): an LLM is billed per token and rationed by credit and quota, and these decide which cells complete and
 when. Our harness recorded no usage, so the cost of the study can only be estimated, at \costPoint{} within a
-scenario range of \costRange. Throttling by one provider stretched the expected \hoursPredicted{} hours of
-collection for one model to \hoursThrottled{} hours. Budget cost, credit and quota per provider, record usage per
+scenario range of \costRange. Throttling by one provider stretched collection for one model from the
+\hoursPredicted{} hours predicted in our notes to \hoursThrottled{} hours measured in the database. Budget cost, credit and quota per provider, record usage per
 attempt, and report where cost figures come from.
 
 \subsection{Answers to RQ1 and RQ2}\label{sec:rq12}
@@ -182,9 +183,10 @@ answer (L3); its output is counted in tokens, some of them hidden (L8); and it m
 (L5). Five familiar practices break in specific ways (L4, L6, L10, L11, L12), most of them because the subject is
 stochastic, so that reruns, retries and repairs become sampling decisions.
 
-\textbf{\RQ{2}.} The headline failure rate was robust to correcting the data: correcting the labels moved it by \dfrStrictDelta{} points
-and restoring re-rolled outcomes by \dfrReRollDelta{} (Table~\ref{tab:scenarios}). What the problems changed were
-the composition of failures (L2, L3, L4), which model ranked first (L10, L11), which changed in all four scenarios
+\textbf{\RQ{2}.} The source study's headline failure rate, \dfrMain of tool-call runs, was robust to correcting the
+data: correcting mislabelled outcomes moved it by \dfrStrictDelta{} percentage points and restoring re-rolled
+outcomes by \dfrReRollDelta{} (Table~\ref{tab:scenarios}). What the problems changed were
+the composition of failures (L2, L3, L4), which model ranked first (L10, L11), which changed in all three scenarios
 that touch those lessons, and whether a factor was manipulated at all (L7). The largest
 single change came from a definition rather than an error (L4). Several effects can only be bounded because the
 record that would measure them was never kept (L3, L8, L9, L12): \nSilentAudit of the \nIncidents incidents we
